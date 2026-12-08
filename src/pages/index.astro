@@ -23,6 +23,7 @@ const newsOrder = [
 const news = (await entries('news'))
   .sort((a, b) => newsOrder.indexOf(a.id) - newsOrder.indexOf(b.id))
   .slice(0, 3);
+const publications = (await entries('publications')).slice(0, 3);
 ---
 
 <Layout>
@@ -127,6 +128,30 @@ const news = (await entries('news'))
         </div>
       </section>
     </div>
+    <section
+      class="shell home-publications"
+      aria-labelledby="latest-publications-title"
+    >
+      <div class="section-heading">
+        <h2 id="latest-publications-title">Latest Publications</h2>
+        <a href={url('publications/')}>View all publications →</a>
+      </div>
+      <div class="home-publication-grid">
+        {publications.map((entry: any) => (
+          <article class="home-publication">
+            <p class="home-publication-meta">
+              {entry.data.journal} · {entry.data.publicationYear}
+            </p>
+            <h3>
+              <a href={url(`publications/${entry.id}/`)}>
+                {entry.data.title}
+              </a>
+            </h3>
+            <p>{entry.data.summary}</p>
+          </article>
+        ))}
+      </div>
+    </section>
     <aside class="shell authenticity-note" id="photo-credits">
       Temporary stock photography, not Anurak Wongta, his team, or verified
       research activities. Authentic Northern Thailand fieldwork and community
@@ -135,3 +160,47 @@ const news = (await entries('news'))
     </aside>
   </div>
 </Layout>
+<style>
+  .home-publications {
+    padding-block: 26px 30px;
+  }
+  .home-publication-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 14px;
+  }
+  .home-publication {
+    background: #fff;
+    border: 1px solid #e3e9ed;
+    border-radius: 6px;
+    padding: 18px 20px;
+    box-shadow: 0 3px 10px #29485705;
+  }
+  .home-publication-meta {
+    margin: 0 0 7px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #586984;
+  }
+  .home-publication h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .home-publication h3 a {
+    text-decoration: none;
+  }
+  .home-publication p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #4a5a6a;
+  }
+  @media (max-width: 900px) {
+    .home-publication-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
