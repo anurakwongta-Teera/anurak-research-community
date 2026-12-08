@@ -215,6 +215,43 @@
   font-size: 13px;
   color: var(--green);
 }
+.publication-latest {
+  background: #eff5f1;
+  border: 1px solid #dce8df;
+  border-radius: 12px;
+  padding: 26px 30px;
+}
+.publication-latest > h2 {
+  font-size: 20px;
+  margin: 0 0 16px;
+}
+.publication-latest ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.publication-latest li {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #dce8df;
+}
+.publication-latest li:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.publication-latest .eyebrow {
+  margin: 0;
+  font-size: 10px;
+}
+.publication-latest h3 {
+  font-size: 17px;
+  line-height: 1.45;
+  margin: 4px 0 6px;
+}
+.publication-latest .publication-authors {
+  font-size: 12.5px;
+}
 @media (max-width: 1000px) {
   .profile-layout {
     grid-template-columns: 240px minmax(0, 1fr);
