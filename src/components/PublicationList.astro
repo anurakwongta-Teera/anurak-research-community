@@ -4,13 +4,14 @@ const { items } = Astro.props;
 const years = [
   ...new Set<number>(items.map((entry: any) => entry.data.publicationYear)),
 ].sort((a, b) => b - a);
+const latest = items.slice(0, 3);
 ---
 
 <div class="publication-intro">
   <p>
     Bibliographic records cross-checked against{' '}
     <a href="https://orcid.org/0000-0003-0308-8477">ORCID</a> and
-    publisher-deposited DOI metadata. Last checked: 14 October 2026. This is a
+    publisher-deposited DOI metadata. Last checked: 8 December 2026. This is a
     curated record, not a claim of a complete publication history.
   </p>
   <nav aria-label="Publication years">
@@ -19,6 +20,25 @@ const years = [
     ))}
   </nav>
 </div>
+<section class="publication-latest" aria-labelledby="latest-publications">
+  <h2 id="latest-publications">Latest publications</h2>
+  <ol>
+    {latest.map((entry: any) => (
+      <li>
+        <p class="eyebrow">
+          {entry.data.journal} · {entry.data.publicationYear}
+        </p>
+        <h3>
+          <a href={url(`publications/${entry.id}/`)}>{entry.data.title}</a>
+        </h3>
+        <p class="publication-authors">
+          {entry.data.authors.slice(0, 3).join('; ')}
+          {entry.data.authors.length > 3 ? '; et al.' : ''}
+        </p>
+      </li>
+    ))}
+  </ol>
+</section>
 {years.map((year) => (
   <section class="publication-year" aria-labelledby={`year-${year}`}>
     <h2 id={`year-${year}`}>{year}</h2>
