@@ -183,7 +183,7 @@ h3 {
 .photo-hero {
   position: relative;
   isolation: isolate;
-  height: 350px;
+  height: 420px;
   display: flex;
   align-items: center;
   background: #123d38;
@@ -199,9 +199,9 @@ h3 {
 .photo-hero .hero-photo img {
   position: relative;
   z-index: -2;
-  width: 120%;
+  width: 110%;
   max-width: none;
-  object-position: 50% 28%;
+  object-position: 50% 48%;
 }
 .photo-hero .hero-photo figcaption {
   pointer-events: auto;
@@ -726,8 +726,8 @@ h3 {
     max-width: 390px;
   }
   .photo-hero .hero-photo img {
-    width: 135%;
-    object-position: 50% 28%;
+    width: 115%;
+    object-position: 50% 48%;
   }
   .core-area {
     padding: 0 10px;
@@ -783,7 +783,7 @@ h3 {
   }
   .photo-hero .hero-photo img {
     width: 100%;
-    object-position: 67% 25%;
+    object-position: 67% 48%;
   }
   .hero-shade {
     background: linear-gradient(
