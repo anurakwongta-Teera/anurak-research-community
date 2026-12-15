@@ -51,6 +51,7 @@ export const projectPhotos: Record<string, string> = {
   'community-research': 'community',
 };
 export const newsPhotos: Record<string, string> = {
+  'chiang-mai-haze-airway-cell-study': 'laboratory',
   'research-notes': 'fieldwork',
   'community-activities': 'community',
   'laboratory-notes': 'laboratory',

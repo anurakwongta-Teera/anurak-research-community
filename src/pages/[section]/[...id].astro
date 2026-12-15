@@ -1,6 +1,8 @@
 ---
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import { newsPhotos } from '../../data/images';
 import { entries, sectionPaths } from '../../lib/content';
 import { url } from '../../lib/site';
 export async function getStaticPaths() {
@@ -19,6 +21,7 @@ export async function getStaticPaths() {
 }
 const { entry, section } = Astro.props;
 const { Content } = await render(entry);
+const photoName = section === 'news' && !entry.data.placeholder ? newsPhotos[entry.id] : undefined;
 ---
 
 <Layout
@@ -33,6 +36,7 @@ const { Content } = await render(entry);
     <p class="eyebrow">{entry.data.category}</p>
     <h1>{entry.data.title}</h1>
     <p class="lede">{entry.data.summary}</p>
+    {photoName && <Photo name={photoName} class="news-article-photo" />}
     {entry.data.placeholder && (
       <aside class="notice">
         <strong>Illustrative placeholder</strong>

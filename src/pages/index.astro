@@ -20,9 +20,12 @@ const newsOrder = [
   'laboratory-notes',
   'community-activities',
 ];
-const news = (await entries('news'))
-  .sort((a, b) => newsOrder.indexOf(a.id) - newsOrder.indexOf(b.id))
-  .slice(0, 3);
+const newsEntries = await entries('news');
+const articles = newsEntries.filter((entry) => !entry.data.placeholder);
+const showSamples = articles.length === 0;
+const news = showSamples
+  ? newsOrder.flatMap((id) => newsEntries.filter((entry) => entry.id === id))
+  : articles.slice(0, 3);
 const publications = (await entries('publications')).slice(0, 3);
 ---
 
@@ -103,13 +106,17 @@ const publications = (await entries('publications')).slice(0, 3);
           <h2 id="news-title">Latest News</h2>
           <a href={url('news/')}>View all news →</a>
         </div>
-        <p class="sample-note">
-          Sample entries · No events or results are claimed.
-        </p>
+        {showSamples && (
+          <p class="sample-note">
+            Sample entries · No events or results are claimed.
+          </p>
+        )}
         <div class="news-list">
           {news.map((entry) => (
-            <article class="news-row">
-              <Photo name={newsPhotos[entry.id]} class="news-image" />
+            <article class:list={['news-row', { 'news-row--text': !newsPhotos[entry.id] }]}>
+              {newsPhotos[entry.id] && (
+                <Photo name={newsPhotos[entry.id]} class="news-image" />
+              )}
               <div>
                 <span class="news-date">
                   {entry.data.date
