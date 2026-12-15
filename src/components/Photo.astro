@@ -23,9 +23,9 @@ const photo = photos[name];
   />
   <figcaption>
     {photo.temporary && <span>Temporary stock photo · </span>}
-    <a href={photo.source}>
+    {photo.source ? <a href={photo.source}>
       {photo.credit}
       {photo.provider && ` / ${photo.provider}`}
-    </a>
+    </a> : <span>{photo.credit}</span>}
   </figcaption>
 </figure>

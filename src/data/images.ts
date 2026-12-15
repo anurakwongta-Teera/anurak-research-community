@@ -11,15 +11,15 @@ export type Photo = {
 };
 export const photos: Record<string, Photo> = {
   fieldwork: {
-    src: 'images/temporary/mountain-fieldwork.jpg',
-    alt: 'Temporary stock photograph of a backpacker viewed from behind overlooking green mountain valleys; not Anurak Wongta or a verified research activity.',
-    credit: 'Xuân Thống Trần',
-    provider: 'Pexels',
-    width: 1920,
-    height: 1282,
-    source: 'https://www.pexels.com/photo/man-carrying-a-backpack-13660339/',
-    position: '50% 32%',
-    temporary: true,
+    src: 'images/approved/fieldwork-211844.jpg',
+    alt: 'Anurak Wongta and a colleague discussing the mountain landscape during fieldwork.',
+    credit: 'Photo provided by Anurak Wongta',
+    provider: '',
+    width: 1477,
+    height: 1108,
+    source: '',
+    position: '50% 50%',
+    temporary: false,
   },
   laboratory: {
     src: 'images/temporary/laboratory.jpg',
