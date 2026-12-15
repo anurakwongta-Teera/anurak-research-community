@@ -442,11 +442,13 @@ h3 {
   align-self: start;
   font-weight: 600;
 }
-.category-pill.laboratory {
+.category-pill.laboratory,
+.category-pill.laboratory-work {
   background: #deedff;
   color: #064b7f;
 }
-.category-pill.community {
+.category-pill.community,
+.category-pill.community-discussion {
   background: #fff0d8;
   color: #60451c;
 }
@@ -483,7 +485,8 @@ h3 {
 .news-row--text > div {
   grid-column: 1 / -1;
 }
-.news-article-photo {
+.news-article-photo,
+.project-article-photo {
   max-width: 42rem;
   margin: 1.5rem 0;
 }
@@ -493,6 +496,10 @@ h3 {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: var(--photo-position, center);
+}
+.project-article-photo img {
+  width: 100%;
+  height: auto;
 }
 .news-image {
   height: 82px;
