@@ -480,6 +480,20 @@ h3 {
   gap: 14px;
   align-items: start;
 }
+.news-row--text > div {
+  grid-column: 1 / -1;
+}
+.news-article-photo {
+  max-width: 42rem;
+  margin: 1.5rem 0;
+}
+.news-article-photo img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: var(--photo-position, center);
+}
 .news-image {
   height: 82px;
   border-radius: 5px;
