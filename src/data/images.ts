@@ -44,11 +44,33 @@ export const photos: Record<string, Photo> = {
     position: '50% 62%',
     temporary: true,
   },
+  'laboratory-work': {
+    src: 'images/approved/laboratory-211871.jpg',
+    alt: 'Three people working with samples and equipment at a laboratory bench.',
+    credit: 'Illustrative lab photo · Provided by Anurak Wongta',
+    provider: '',
+    width: 1477,
+    height: 1108,
+    source: '',
+    position: '50% 43%',
+    temporary: false,
+  },
+  'community-discussion': {
+    src: 'images/approved/discussion-211859.jpg',
+    alt: 'People talking around a table in an open-sided gathering space.',
+    credit: 'Illustrative discussion · Provided by Anurak Wongta',
+    provider: '',
+    width: 1477,
+    height: 1108,
+    source: '',
+    position: '50% 45%',
+    temporary: false,
+  },
 };
 export const projectPhotos: Record<string, string> = {
   'environmental-health': 'fieldwork',
-  'occupational-health': 'laboratory',
-  'community-research': 'community',
+  'occupational-health': 'laboratory-work',
+  'community-research': 'community-discussion',
 };
 export const newsPhotos: Record<string, string> = {
   'chiang-mai-haze-airway-cell-study': 'laboratory',
