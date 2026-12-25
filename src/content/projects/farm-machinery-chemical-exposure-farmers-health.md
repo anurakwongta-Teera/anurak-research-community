@@ -5,7 +5,7 @@ category: Occupational health
 projectRole: Principal investigator
 projectYears: "2025–2026"
 locale: en
-reviewStatus: draft
+reviewStatus: approved
 placeholder: false
 featured: false
 ---

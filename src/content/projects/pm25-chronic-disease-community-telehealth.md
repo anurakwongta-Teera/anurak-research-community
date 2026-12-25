@@ -6,7 +6,7 @@ projectRole: Co-investigator
 projectYears: "2023–2024"
 projectAreas: [community]
 locale: en
-reviewStatus: draft
+reviewStatus: approved
 placeholder: false
 featured: false
 ---

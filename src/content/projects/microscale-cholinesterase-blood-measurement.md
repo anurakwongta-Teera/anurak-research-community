@@ -6,7 +6,7 @@ projectRole: Principal investigator
 projectYears: "2023–2024"
 projectAreas: [laboratory]
 locale: en
-reviewStatus: draft
+reviewStatus: approved
 placeholder: false
 featured: false
 ---

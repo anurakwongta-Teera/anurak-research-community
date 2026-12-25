@@ -6,7 +6,7 @@ projectRole: Deputy project leader
 projectYears: "2025–2027"
 projectAreas: [laboratory]
 locale: en
-reviewStatus: draft
+reviewStatus: approved
 placeholder: false
 featured: false
 ---

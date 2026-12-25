@@ -5,7 +5,7 @@ category: Environmental health
 projectRole: Co-investigator
 projectYears: "2026–2027"
 locale: en
-reviewStatus: draft
+reviewStatus: approved
 placeholder: false
 featured: false
 ---
