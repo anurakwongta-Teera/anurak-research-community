@@ -17,7 +17,14 @@ const collection = (name: string, schema = common) =>
     schema,
   });
 export const collections = {
-  projects: collection('projects'),
+  projects: collection(
+    'projects',
+    common.extend({
+      projectRole: z.string().optional(),
+      projectYears: z.string().optional(),
+      projectAreas: z.array(z.enum(['laboratory', 'community'])).optional(),
+    }),
+  ),
   news: collection('news'),
   publications: collection(
     'publications',

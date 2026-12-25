@@ -1,7 +1,12 @@
 ---
 import { url } from '../lib/site';
 import Photo from './Photo.astro';
-const { entry, section, photo } = Astro.props;
+const {
+  entry,
+  section,
+  photo,
+  projectRole = entry.data.projectRole,
+} = Astro.props;
 ---
 
 <article class:list={['card', { 'image-card': photo }]}>
@@ -18,6 +23,10 @@ const { entry, section, photo } = Astro.props;
     <div class="card-meta">
       {entry.data.placeholder && (
         <span class="badge">Illustrative placeholder</span>
+      )}
+      {projectRole && <span class="badge">{projectRole}</span>}
+      {entry.data.projectYears && (
+        <span class="badge">{entry.data.projectYears}</span>
       )}
       {entry.data.stage && <span class="badge stage">{entry.data.stage}</span>}
       {entry.data.date && (
