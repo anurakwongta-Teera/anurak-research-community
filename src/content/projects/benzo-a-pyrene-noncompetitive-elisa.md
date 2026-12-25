@@ -1,7 +1,10 @@
 ---
 title: "Developing a non-competitive ELISA for benzo(a)pyrene"
-summary: "Role: Co-investigator. A laboratory project to develop anti-idiotypic IgY antibodies and a non-competitive ELISA for detecting the carcinogenic PAH benzo(a)pyrene in food and environmental samples."
+summary: "Develops an antibody-based laboratory test to detect benzo(a)pyrene, a carcinogenic pollutant that can occur in food and the environment."
 category: Laboratory & Innovation
+projectRole: Co-investigator
+projectYears: "2026–2027"
+projectAreas: [laboratory]
 locale: en
 reviewStatus: draft
 placeholder: false
@@ -30,4 +33,4 @@ The project record lists planned outputs rather than completed results. They inc
 
 ## Source
 
-CMU Research MIS project record R69IN00182, checked 25 December 2026. The record describes year 1 of the project and does not report final results.
+Prepared from the CMU Research MIS project record; checked 25 December 2026. The record describes the first year of the project and does not report final results.

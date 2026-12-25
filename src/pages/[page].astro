@@ -5,7 +5,7 @@ import PublicationList from '../components/PublicationList.astro';
 import '../styles/profile.css';
 import Card from '../components/Card.astro';
 import { pages, listings } from '../data/pages';
-import { entries } from '../lib/content';
+import { entries, sectionPaths } from '../lib/content';
 import { site, url } from '../lib/site';
 export function getStaticPaths() {
   return [...Object.keys(pages), ...Object.keys(listings)].map((page) => ({
@@ -17,6 +17,64 @@ const listing = listings[key as keyof typeof listings];
 const page = pages[key as keyof typeof pages];
 const info = listing || page;
 const items = listing ? await entries(listing.collection) : [];
+const relatedProjects =
+  key === 'laboratory' || key === 'community'
+    ? (await entries('projects')).filter(
+        ({ data }) =>
+          !data.placeholder &&
+          'projectAreas' in data &&
+          Array.isArray(data.projectAreas) &&
+          data.projectAreas.includes(key),
+      )
+    : [];
+const relatedProjectsTitle =
+  key === 'laboratory'
+    ? 'Laboratory methods & technology projects'
+    : 'Community projects';
+const researchRoles = [
+  'Principal investigator',
+  'Deputy project leader',
+  'Co-investigator',
+];
+const roleLabels = new Map(
+  researchRoles.map((role) => [role.toLowerCase(), role]),
+);
+roleLabels.set('deputy principal investigator', 'Deputy project leader');
+const centreProgrammeIds = new Set([
+  'environmental-occupational-health-research-centre-2025',
+  'research-centre-environmental-occupational-health-ncd-2024',
+  'research-centre-environmental-occupational-health-ncd-2023',
+]);
+
+const listingItems = items.map((entry) => {
+  const role = 'projectRole' in entry.data ? entry.data.projectRole : undefined;
+  const projectRole = typeof role === 'string' ? role.trim() : undefined;
+  const roleLabel = projectRole
+    ? roleLabels.get(projectRole.toLowerCase())
+    : undefined;
+  return {
+    entry,
+    projectRole: roleLabel ?? projectRole,
+    researchGroup: centreProgrammeIds.has(entry.id)
+      ? 'Centre programmes'
+      : (roleLabel ?? 'Selected studies'),
+  };
+});
+const listingGroups =
+  key === 'research'
+    ? ['Selected studies', ...researchRoles, 'Centre programmes'].map(
+        (title) => ({
+          title,
+          entries: listingItems.filter((item) => item.researchGroup === title),
+        }),
+      )
+    : [
+        {
+          title:
+            key === 'laboratory' ? 'Innovation notebook' : 'Browse entries',
+          entries: listingItems,
+        },
+      ];
 ---
 
 <Layout title={info.title} description={info.description} active={`${key}/`}>
@@ -30,6 +88,31 @@ const items = listing ? await entries(listing.collection) : [];
     {key === 'about' && <AboutProfile />}
     {key === 'publications' && items.length > 0 && (
       <PublicationList items={items} />
+    )}
+    {page && key !== 'about' && (
+      <div class="three-grid info-blocks">
+        {page.blocks.map(([heading, body]) => (
+          <article>
+            <h2>{heading}</h2>
+            <p>{body}</p>
+          </article>
+        ))}
+      </div>
+    )}
+    {relatedProjects.length > 0 && (
+      <section
+        class="related-projects"
+        aria-labelledby="related-projects-title"
+      >
+        <div class="section-heading">
+          <h2 id="related-projects-title">{relatedProjectsTitle}</h2>
+        </div>
+        <div class="two-grid">
+          {relatedProjects.map((entry) => (
+            <Card entry={entry} section={sectionPaths.projects} />
+          ))}
+        </div>
+      </section>
     )}
     {key === 'laboratory' && (
       <>
@@ -68,25 +151,24 @@ const items = listing ? await entries(listing.collection) : [];
     {listing &&
       (key !== 'publications' || items.length === 0) &&
       (items.length ? (
-        <>
-          <div class="section-heading">
-            <h2>
-              {key === 'research'
-                ? 'Research portfolio'
-                : key === 'laboratory'
-                  ? 'Innovation notebook'
-                  : 'Browse entries'}
-            </h2>
-            <span>
-              {items.length} {items.length === 1 ? 'entry' : 'entries'}
-            </span>
-          </div>
-          <div class="two-grid">
-            {items.map((entry) => (
-              <Card entry={entry} section={key} />
-            ))}
-          </div>
-        </>
+        listingGroups
+          .filter((group) => group.entries.length > 0)
+          .map((group) => (
+            <section class="listing-group" aria-label={group.title}>
+              <div class="section-heading">
+                <h2>{group.title}</h2>
+                <span>
+                  {group.entries.length}{' '}
+                  {group.entries.length === 1 ? 'entry' : 'entries'}
+                </span>
+              </div>
+              <div class="two-grid">
+                {group.entries.map(({ entry, projectRole }) => (
+                  <Card entry={entry} section={key} projectRole={projectRole} />
+                ))}
+              </div>
+            </section>
+          ))
       ) : (
         <div class="empty-state">
           <span class="eyebrow">VERIFIED CONTENT FORTHCOMING</span>
@@ -105,16 +187,6 @@ const items = listing ? await entries(listing.collection) : [];
           </a>
         </div>
       ))}
-    {page && key !== 'about' && (
-      <div class="three-grid info-blocks">
-        {page.blocks.map(([heading, body]) => (
-          <article>
-            <h2>{heading}</h2>
-            <p>{body}</p>
-          </article>
-        ))}
-      </div>
-    )}
     {key === 'contact' && (
       <div class="contact-panel">
         <p class="eyebrow">CONTACT DETAILS</p>
@@ -142,3 +214,11 @@ const items = listing ? await entries(listing.collection) : [];
     )}
   </section>
 </Layout>
+
+<style>
+  .listing-group + .listing-group,
+  .info-blocks + .related-projects,
+  .related-projects + .stages {
+    margin-top: 48px;
+  }
+</style>

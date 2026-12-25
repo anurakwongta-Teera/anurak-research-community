@@ -1,7 +1,10 @@
 ---
 title: "Feasibility of laboratory testing for tobacco ingredients and combustion products"
-summary: "Role: Co-investigator. A mixed-methods feasibility study on testing tobacco product ingredients and combustion products through overseas laboratories or a domestic laboratory in Thailand."
+summary: "Examines practical options for testing tobacco product ingredients and emissions, including the feasibility of building testing capacity in Thailand."
 category: Tobacco control
+projectRole: Co-investigator
+projectYears: "2026"
+projectAreas: [laboratory]
 locale: en
 reviewStatus: draft
 placeholder: false
@@ -26,4 +29,4 @@ The record states that the findings were intended to help define sample manageme
 
 ## Source
 
-CMU Research MIS project record R69EX00036, checked 25 December 2026.
+Prepared from the CMU Research MIS project record; checked 25 December 2026.

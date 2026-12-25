@@ -1,7 +1,9 @@
 ---
 title: "Adsorbent media for black soldier fly rearing"
-summary: "Role: Co-investigator. A research and development project to develop adsorbent media for rearing black soldier fly larvae, aiming to reduce ammonia and volatile organic compound emissions while supporting sustainable grassroots livelihoods."
+summary: "Develops adsorbent material for black soldier fly rearing, with the stated aim of reducing ammonia and volatile organic compound emissions."
 category: Environmental health
+projectRole: Co-investigator
+projectYears: "2026–2027"
 locale: en
 reviewStatus: draft
 placeholder: false
@@ -22,4 +24,4 @@ The MIS record available for this project gives the title, keywords, research ty
 
 ## Source
 
-CMU Research MIS project record R69EX00104, checked 25 December 2026.
+Prepared from the CMU Research MIS project record; checked 25 December 2026.

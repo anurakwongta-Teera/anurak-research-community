@@ -1,7 +1,9 @@
 ---
 title: "Climate-Adaptive Paediatric Health Systems: Implementation Research for Southeast Asia"
-summary: "Role: Co-investigator. An implementation research project on climate-adaptive health systems for pregnant women and children in Southeast Asia, applying climate-health methods to maternal and child health."
+summary: "Studies how health systems can better protect pregnant women and children from climate-related health risks across Southeast Asia."
 category: Climate and child health
+projectRole: Co-investigator
+projectYears: "2026–2028"
 locale: en
 reviewStatus: draft
 placeholder: false
@@ -24,4 +26,4 @@ This entry is based on the narrative and metadata in the project record. It desc
 
 ## Source
 
-CMU Research MIS project record R69EX00084, checked 25 December 2026.
+Prepared from the CMU Research MIS project record; checked 25 December 2026.

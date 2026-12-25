@@ -10,21 +10,21 @@ export const pages = {
   community: {
     title: 'Community engagement',
     eyebrow: 'SCIENCE IN EVERYDAY SETTINGS',
-    intro: 'Community perspectives make research questions more relevant.',
+    intro: 'Research grounded in local health and environmental questions.',
     description:
-      'This area is intended to share community-based research, dialogue, and practical applications of environmental and occupational health research.',
+      'Selected projects address community health promotion, air pollution, local health screening, and community enterprise. Summaries describe recorded project aims, not measured outcomes.',
     blocks: [
       [
-        'Listening & shared questions',
-        'A space for describing how community priorities inform research questions. Specific engagement activities will be documented only after verification.',
+        'Health and environment',
+        'Projects examine PM2.5, chronic disease, respiratory health, and approaches to community screening.',
       ],
       [
-        'From measurement to understanding',
-        'A space for accessible research summaries and community-facing materials reviewed for accuracy, clarity, and appropriate use.',
+        'Networks and local action',
+        'Some project aims involve community leaders, village health volunteers, or rural schoolchildren.',
       ],
       [
-        'Activities & partnerships',
-        'Placeholder: approved activity reports and partnership details will appear here. No completed activities or partnerships are claimed.',
+        'Community enterprise',
+        'Project records also describe work on food production and processing with local community enterprises. No impact claim is made here.',
       ],
     ],
   },
@@ -63,9 +63,9 @@ export const listings = {
     collection: 'innovation',
     title: 'Laboratory & Innovation',
     eyebrow: 'FROM METHODS TO APPLICATION',
-    intro: 'Useful science starts with careful development.',
+    intro: 'Practical measurement tools and laboratory methods.',
     description:
-      'Low-cost health measurement, practical laboratory methods and assay development, portable health technologies, and laboratory-to-community applications.',
+      'Selected projects cover assay development, exposure measurement, and methods for food and environmental samples. Project aims are not claims of validated performance.',
   },
   publications: {
     collection: 'publications',

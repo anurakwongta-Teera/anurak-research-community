@@ -1,0 +1,14 @@
+---
+title: "Community leaders and health volunteers on PM2.5 prevention"
+summary: "The 2023 programme focuses on helping community leaders and village health volunteers build local capacity to reduce exposure to PM2.5 and prevent related health problems."
+category: Community health
+projectRole: Co-investigator
+projectYears: "2024–2026"
+projectAreas: [community]
+locale: en
+reviewStatus: draft
+placeholder: false
+featured: false
+---
+
+Prepared from the CMU Research MIS project record; checked 25 December 2026. This entry describes the programme focus, not a reported result.

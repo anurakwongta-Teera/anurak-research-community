@@ -1,7 +1,9 @@
 ---
 title: "PM2.5, pesticides and respiratory health in farming families"
-summary: "Role: Co-investigator. An applied research project on the combined respiratory health effects of PM2.5 and pesticide exposure in farming families in northern Thailand."
+summary: "Studies respiratory health in farming families in northern Thailand in relation to exposure to PM2.5 and pesticides."
 category: Environmental health
+projectRole: Co-investigator
+projectYears: "2026–2028"
 locale: en
 reviewStatus: draft
 placeholder: false
@@ -18,12 +20,12 @@ The official project title recorded in CMU Research MIS is: ผลกระท�
 
 ## What it aims to do
 
-The project aims to study these combined respiratory effects and to generate preliminary data for developing longer-term research and future international research funding. The record describes a project plan and does not report findings.
+The project aims to study these combined respiratory effects and generate preliminary data for longer-term research. The record describes a project plan and does not report findings.
 
 ## Draft note for review
 
-The MIS record contains only a short objective for this project, with no detailed methods or abstract. The researcher should add verified design and outcome information before approval, and confirm whether the public entry should name the funding partners.
+The MIS record contains only a short objective for this project, with no detailed methods or abstract. This description stays close to that objective.
 
 ## Source
 
-CMU Research MIS project record R69CO00012, checked 25 December 2026.
+Prepared from the CMU Research MIS project record; checked 25 December 2026.
