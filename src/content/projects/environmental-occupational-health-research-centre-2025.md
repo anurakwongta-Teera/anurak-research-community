@@ -1,12 +1,14 @@
 ---
 title: "Research Centre for Environmental Health, Occupational Health and Non-Communicable Diseases, 2025"
-summary: "The annual research programme of the centre working on environmental and occupational health and non-communicable diseases, recorded under the Research Institute for Health Sciences at Chiang Mai University."
+summary: "Role: Co-investigator. The annual research programme of the centre working on environmental and occupational health and non-communicable diseases, recorded under the Research Institute for Health Sciences at Chiang Mai University."
 category: Environmental and occupational health
 locale: en
 reviewStatus: draft
 placeholder: false
 featured: false
 ---
+
+**Role in project:** Co-investigator (ผู้ร่วมวิจัย), as recorded in CMU Research MIS.
 
 ## What the programme covers
 

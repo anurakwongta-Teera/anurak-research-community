@@ -1,12 +1,14 @@
 ---
 title: "Herbicides, environmental toxicants and metabolomic markers in farmers"
-summary: "A laboratory project using biological samples from farmers in northern Thailand to assess exposure to herbicides and environmental toxicants and to explore potential metabolomic markers."
+summary: "Role: Co-investigator. A laboratory project using biological samples from farmers in northern Thailand to assess exposure to herbicides and environmental toxicants and to explore potential metabolomic markers."
 category: Occupational health
 locale: en
 reviewStatus: draft
 placeholder: false
 featured: false
 ---
+
+**Role in project:** Co-investigator (ผู้ร่วมวิจัย), as recorded in CMU Research MIS.
 
 ## What the project examines
 

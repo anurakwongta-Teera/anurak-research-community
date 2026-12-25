@@ -1,12 +1,14 @@
 ---
 title: "Adsorbent media for black soldier fly rearing"
-summary: "A research and development project to develop adsorbent media for rearing black soldier fly larvae, aiming to reduce ammonia and volatile organic compound emissions while supporting sustainable grassroots livelihoods."
+summary: "Role: Co-investigator. A research and development project to develop adsorbent media for rearing black soldier fly larvae, aiming to reduce ammonia and volatile organic compound emissions while supporting sustainable grassroots livelihoods."
 category: Environmental health
 locale: en
 reviewStatus: draft
 placeholder: false
 featured: false
 ---
+
+**Role in project:** Co-investigator (ผู้ร่วมวิจัย), as recorded in CMU Research MIS.
 
 ## What the project aims to do
 

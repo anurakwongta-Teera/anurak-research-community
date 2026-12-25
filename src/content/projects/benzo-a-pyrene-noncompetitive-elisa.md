@@ -1,12 +1,14 @@
 ---
 title: "Developing a non-competitive ELISA for benzo(a)pyrene"
-summary: "A laboratory project to develop anti-idiotypic IgY antibodies and a non-competitive ELISA for detecting the carcinogenic PAH benzo(a)pyrene in food and environmental samples."
+summary: "Role: Co-investigator. A laboratory project to develop anti-idiotypic IgY antibodies and a non-competitive ELISA for detecting the carcinogenic PAH benzo(a)pyrene in food and environmental samples."
 category: Laboratory & Innovation
 locale: en
 reviewStatus: draft
 placeholder: false
 featured: false
 ---
+
+**Role in project:** Co-investigator (ผู้ร่วมวิจัย), as recorded in CMU Research MIS.
 
 ## What the project examines
 

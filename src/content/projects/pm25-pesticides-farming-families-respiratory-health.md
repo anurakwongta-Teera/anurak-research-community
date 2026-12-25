@@ -1,12 +1,14 @@
 ---
 title: "PM2.5, pesticides and respiratory health in farming families"
-summary: "An applied research project on the combined respiratory health effects of PM2.5 and pesticide exposure in farming families in northern Thailand."
+summary: "Role: Co-investigator. An applied research project on the combined respiratory health effects of PM2.5 and pesticide exposure in farming families in northern Thailand."
 category: Environmental health
 locale: en
 reviewStatus: draft
 placeholder: false
 featured: false
 ---
+
+**Role in project:** Co-investigator (ผู้ร่วมวิจัย), as recorded in CMU Research MIS.
 
 ## What the project examines
 

@@ -1,12 +1,14 @@
 ---
 title: "Feasibility of laboratory testing for tobacco ingredients and combustion products"
-summary: "A mixed-methods feasibility study on testing tobacco product ingredients and combustion products through overseas laboratories or a domestic laboratory in Thailand."
+summary: "Role: Co-investigator. A mixed-methods feasibility study on testing tobacco product ingredients and combustion products through overseas laboratories or a domestic laboratory in Thailand."
 category: Tobacco control
 locale: en
 reviewStatus: draft
 placeholder: false
 featured: false
 ---
+
+**Role in project:** Co-investigator (ผู้ร่วมวิจัย), as recorded in CMU Research MIS.
 
 ## What the project examined
 
