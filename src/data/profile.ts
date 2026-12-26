@@ -73,3 +73,78 @@ export const profile = {
     'Associate Member of the Institutional Review Board, Research Institute for Health Sciences, Chiang Mai University.',
   ],
 };
+
+// Names and unit roles transcribed from the official Thai-language unit page,
+// checked 26 December 2026. English glosses are reading aids only.
+type ResearchUnitPerson = {
+  nameTh: string;
+  roleTh: string;
+  roleGloss: string;
+  owner?: boolean;
+};
+export const researchUnit: {
+  name: string;
+  parent: string;
+  source: string;
+  checked: string;
+  personnel: ResearchUnitPerson[];
+} = {
+  name: 'Environmental and Occupational Health Sciences Research Unit',
+  parent:
+    'Health Sciences Research Center (HSRC), Research Institute for Health Sciences, Chiang Mai University',
+  source: 'https://www.rihes.cmu.ac.th/hsrc/eohs',
+  checked: '26 December 2026',
+  personnel: [
+    {
+      nameTh: 'ผู้ช่วยศาสตราจารย์ ดร. อนุรักษ์ วงตา',
+      roleTh: 'อาจารย์',
+      roleGloss: 'Lecturer',
+      owner: true,
+    },
+    {
+      nameTh: 'ดร. ทิพวรรณ ประภามณฑล',
+      roleTh: 'นักวิจัยอาวุโส',
+      roleGloss: 'Senior Researcher',
+    },
+    {
+      nameTh: 'รองศาสตราจารย์ ดร. สุรัตน์ หงษ์สิบสอง',
+      roleTh: 'อาจารย์',
+      roleGloss: 'Lecturer',
+    },
+    {
+      nameTh: 'ดร. แสวง กาวิชัย',
+      roleTh: 'นักวิจัยชำนาญการพิเศษ',
+      roleGloss: 'Specialised Researcher',
+    },
+    {
+      nameTh: 'อาจารย์ ดร. สุเมธ ยะด้วง',
+      roleTh: 'อาจารย์',
+      roleGloss: 'Lecturer',
+    },
+    {
+      nameTh: 'ดร. กวินวุธ สมสุนันท์',
+      roleTh: 'นักวิจัยเชิงรุกหลังปริญญาเอก ขั้นแนวหน้า/มุ่งเป้า',
+      roleGloss: 'Postdoctoral researcher (frontier track)',
+    },
+    {
+      nameTh: 'ดร. พรรณิกา ต้องใจ',
+      roleTh: 'นักวิจัย',
+      roleGloss: 'Researcher',
+    },
+    {
+      nameTh: 'ดร. จินตนา ฝีปากเพราะ',
+      roleTh: 'นักวิจัย',
+      roleGloss: 'Researcher',
+    },
+    {
+      nameTh: 'นางสาว พิชามญชุ์ ยาณะ',
+      roleTh: 'นักวิจัยเชิงรุกหลังปริญญาโท ขั้นแนวหน้า/มุ่งเป้า',
+      roleGloss: 'Post-master researcher (frontier track)',
+    },
+    {
+      nameTh: 'นางกุลรัญญา สุตัน',
+      roleTh: 'นักวิทยาศาสตร์',
+      roleGloss: 'Scientist',
+    },
+  ],
+};

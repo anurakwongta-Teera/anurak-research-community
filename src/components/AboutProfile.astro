@@ -1,5 +1,5 @@
 ---
-import { profile } from '../data/profile';
+import { profile, researchUnit } from '../data/profile';
 import { url } from '../lib/site';
 ---
 
@@ -91,13 +91,56 @@ import { url } from '../lib/site';
     </section>
     <section class="profile-team" aria-labelledby="team-heading">
       <p class="eyebrow">PEOPLE & COLLABORATION</p>
-      <h2 id="team-heading">About the team</h2>
-      <p>
-        Team profiles will be added when names, roles, biographies, and
-        photographs are approved for public use.
+      <h2 id="team-heading">Research unit &amp; team</h2>
+      <p class="team-summary">
+        <strong>No separate project-team roster has been confirmed for this website yet.</strong>{' '}
+        The people below are listed on the official page of Anurak Wongta’s research
+        unit, checked {researchUnit.checked}. They are shown as unit context only.
+        Inclusion here does not make someone a member of a website project team,
+        and it does not imply endorsement of this site.
       </p>
+      <div class="unit-card">
+        <h3>{researchUnit.name}</h3>
+        <p class="unit-parent">{researchUnit.parent}</p>
+        <ul class="unit-roster">
+          {researchUnit.personnel.map((person) => (
+            <li class:list={[{ 'unit-owner': person.owner }]}>
+              <span class="unit-person-name" lang="th">{person.nameTh}</span>
+              {person.owner && <span class="unit-owner-tag">Profile above</span>}
+              <span class="unit-person-role">
+                <span lang="th">{person.roleTh}</span>
+                <span class="unit-role-gloss"> · {person.roleGloss}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p class="unit-notes">
+          Names and unit roles are quoted in Thai from the official page. English
+          role glosses are a reading aid, not official English job titles. Academic
+          titles form part of each name as published.
+        </p>
+        <p class="unit-source">
+          <a
+            class="unit-source-link"
+            href={researchUnit.source}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official unit personnel page, RIHES ↗
+          </a>
+          <span>Checked {researchUnit.checked}</span>
+        </p>
+      </div>
+      <div class="team-pending">
+        <h3>Not yet confirmed for this website</h3>
+        <ul>
+          <li>Project-team roles and short biographies for colleagues listed by the unit.</li>
+          <li>Permission and photo credits for colleagues’ portraits or additional activities.</li>
+          <li>Whether any collaborators outside the unit should be named on this site.</li>
+        </ul>
+      </div>
       <a class="text-link" href={url('contact/')}>
-        Contact & collaboration →
+        Contact &amp; collaboration →
       </a>
     </section>
   </div>

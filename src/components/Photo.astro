@@ -5,12 +5,21 @@ interface Props {
   name: string;
   class?: string;
   eager?: boolean;
+  showCaption?: boolean;
 }
-const { name, class: className, eager = false } = Astro.props;
+const {
+  name,
+  class: className,
+  eager = false,
+  showCaption = false,
+} = Astro.props;
 const photo = photos[name];
+const caption = showCaption ? photo.caption : undefined;
 ---
 
-<figure class:list={['photo', className]}>
+<figure
+  class:list={['photo', className, { 'photo-with-caption': caption }]}
+>
   <img
     src={url(photo.src)}
     alt={photo.alt}
@@ -22,10 +31,17 @@ const photo = photos[name];
     style={{ '--photo-position': photo.position }}
   />
   <figcaption>
-    {photo.temporary && <span>Temporary stock photo · </span>}
-    {photo.source ? <a href={photo.source}>
-      {photo.credit}
-      {photo.provider && ` / ${photo.provider}`}
-    </a> : <span>{photo.credit}</span>}
+    <span class="photo-credit">
+      {photo.temporary && <span>Temporary stock photo · </span>}
+      {photo.source ? (
+        <a href={photo.source}>
+          {photo.credit}
+          {photo.provider && ` / ${photo.provider}`}
+        </a>
+      ) : (
+        <span>{photo.credit}</span>
+      )}
+    </span>
+    {caption && <span class="photo-caption">{caption}</span>}
   </figcaption>
 </figure>
