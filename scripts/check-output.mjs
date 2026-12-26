@@ -22,7 +22,15 @@ function walk(dir) {
     f.isDirectory() ? walk(join(dir, f.name)) : [join(dir, f.name)],
   );
 }
-const files = walk('dist').filter((f) => f.endsWith('.html'));
+// Google's verification document is a static ownership token, not a rendered page.
+// Verify its exact content separately; retain all checks for actual HTML pages.
+const verificationFile = join('dist', 'google48644f5f0489ffe7.html');
+assert.equal(
+  readFileSync(verificationFile, 'utf8').trim(),
+  'google-site-verification: google48644f5f0489ffe7.html',
+  'Google Search Console verification token must match',
+);
+const files = walk('dist').filter((f) => f.endsWith('.html') && f !== verificationFile);
 for (const file of files) {
   const html = readFileSync(file, 'utf8');
   assert.equal(
