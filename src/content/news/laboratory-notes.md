@@ -2,7 +2,7 @@
 title: Simple health measurement development
 summary: 'Sample update: laboratory methods, prototype development, and validation notes will appear here.'
 category: Laboratory notes
-reviewStatus: approved
+reviewStatus: draft
 placeholder: true
 featured: false
 ---

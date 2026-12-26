@@ -4,7 +4,7 @@ export const site = {
   name: 'Anurak Wongta',
   title: 'Anurak Wongta | Research & Community',
   tagline: 'Practical science. Real-world impact.',
-  email: '',
+  email: 'anurak.wongta@cmu.ac.th',
 };
 export const nav = [
   ['', 'Home'],

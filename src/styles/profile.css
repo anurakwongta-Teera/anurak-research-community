@@ -10,6 +10,12 @@
   border-radius: 12px;
   padding: 28px;
 }
+.profile-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
 .profile-monogram {
   width: 92px;
   height: 92px;

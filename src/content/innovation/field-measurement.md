@@ -2,7 +2,7 @@
 title: Practical measurement beyond the laboratory
 summary: A concept placeholder for low-cost, portable health measurement and field-applicable methods.
 category: Portable measurement
-reviewStatus: approved
+reviewStatus: draft
 placeholder: true
 featured: false
 stage: Concept

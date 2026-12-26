@@ -5,9 +5,13 @@ import { url } from '../lib/site';
 
 <div class="profile-layout">
   <aside class="profile-aside">
-    <div class="profile-monogram" aria-hidden="true">
-      AW
-    </div>
+    <img
+      class="profile-portrait"
+      src={url('images/approved/anurak-profile-draft.jpg')}
+      alt="Anurak Wongta in Chiang Mai University academic attire"
+      width="1093"
+      height="1439"
+    />
     <p class="eyebrow">RESEARCHER PROFILE</p>
     <h2>
       {profile.name}
@@ -25,7 +29,7 @@ import { url } from '../lib/site';
     <a class="button" href={url('publications/')}>
       Explore publications →
     </a>
-    <p class="portrait-note">Profile photograph forthcoming.</p>
+    <p class="portrait-note">Profile photograph supplied by Anurak Wongta.</p>
   </aside>
   <div class="profile-main">
     <section aria-labelledby="bio-heading">
