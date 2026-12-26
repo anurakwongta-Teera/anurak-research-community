@@ -36,6 +36,10 @@ export const pages = {
       'Potential conversations include environmental and occupational health, community-based research, practical measurement, and laboratory method development.',
     blocks: [
       [
+        'Research unit',
+        'Anurak Wongta is listed by the Environmental and Occupational Health Research Unit, Research Institute for Health Sciences, Chiang Mai University.',
+      ],
+      [
         'Research collaboration',
         'Introduce the research question, intended setting, and the expertise or contribution you are seeking.',
       ],

@@ -2,7 +2,7 @@
 title: Community air quality monitoring
 summary: 'Sample update: a future space for approved air quality and respiratory health field notes.'
 category: Research notebook
-reviewStatus: approved
+reviewStatus: draft
 placeholder: true
 featured: false
 ---

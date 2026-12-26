@@ -196,9 +196,17 @@ const listingGroups =
             : 'A verified contact channel is forthcoming.'}
         </h2>
         {site.email ? (
-          <a class="button" href={`mailto:${site.email}`}>
-            Email Anurak Wongta ↗
-          </a>
+          <>
+            <a class="button" href={`mailto:${site.email}`}>
+              Email Anurak Wongta ↗
+            </a>
+            <p>
+              <a href="https://www.rihes.cmu.ac.th/hsrc/eohs">
+                Environmental and Occupational Health Research Unit, RIHES, Chiang Mai University ↗
+              </a>
+            </p>
+            <p>Unit page, not a personal profile page.</p>
+          </>
         ) : (
           <p>
             Placeholder: an approved professional email address and

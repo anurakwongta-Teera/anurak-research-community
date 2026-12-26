@@ -2,7 +2,7 @@
 title: Community engagement activities
 summary: 'Sample update: approved knowledge-sharing activities and local discussions will be documented here.'
 category: Community notes
-reviewStatus: approved
+reviewStatus: draft
 placeholder: true
 featured: false
 ---
