@@ -105,19 +105,14 @@ import { url } from '../lib/site';
         <ul class="unit-roster">
           {researchUnit.personnel.map((person) => (
             <li class:list={[{ 'unit-owner': person.owner }]}>
-              <span class="unit-person-name" lang="th">{person.nameTh}</span>
+              <span class="unit-person-name">{person.name}</span>
               {person.owner && <span class="unit-owner-tag">Profile above</span>}
-              <span class="unit-person-role">
-                <span lang="th">{person.roleTh}</span>
-                <span class="unit-role-gloss"> · {person.roleGloss}</span>
-              </span>
+              <span class="unit-person-role">{person.role}</span>
             </li>
           ))}
         </ul>
         <p class="unit-notes">
-          Names and unit roles are quoted in Thai from the official page. English
-          role glosses are a reading aid, not official English job titles. Academic
-          titles form part of each name as published.
+          English name spellings follow published research. Roles are translated from the RIHES directory.
         </p>
         <p class="unit-source">
           <a

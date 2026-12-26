@@ -74,12 +74,10 @@ export const profile = {
   ],
 };
 
-// Names and unit roles transcribed from the official Thai-language unit page,
-// checked 26 December 2026. English glosses are reading aids only.
+// Unit roles follow the RIHES directory. English name spellings follow published research records.
 type ResearchUnitPerson = {
-  nameTh: string;
-  roleTh: string;
-  roleGloss: string;
+  name: string;
+  role: string;
   owner?: boolean;
 };
 export const researchUnit: {
@@ -96,55 +94,45 @@ export const researchUnit: {
   checked: '26 December 2026',
   personnel: [
     {
-      nameTh: 'ผู้ช่วยศาสตราจารย์ ดร. อนุรักษ์ วงตา',
-      roleTh: 'อาจารย์',
-      roleGloss: 'Lecturer',
+      name: 'Anurak Wongta',
+      role: 'Lecturer',
       owner: true,
     },
     {
-      nameTh: 'ดร. ทิพวรรณ ประภามณฑล',
-      roleTh: 'นักวิจัยอาวุโส',
-      roleGloss: 'Senior Researcher',
+      name: 'Tippawan Prapamontol',
+      role: 'Senior Researcher',
     },
     {
-      nameTh: 'รองศาสตราจารย์ ดร. สุรัตน์ หงษ์สิบสอง',
-      roleTh: 'อาจารย์',
-      roleGloss: 'Lecturer',
+      name: 'Surat Hongsibsong',
+      role: 'Lecturer',
     },
     {
-      nameTh: 'ดร. แสวง กาวิชัย',
-      roleTh: 'นักวิจัยชำนาญการพิเศษ',
-      roleGloss: 'Specialised Researcher',
+      name: 'Sawaeng Kawichai',
+      role: 'Specialised Researcher',
     },
     {
-      nameTh: 'อาจารย์ ดร. สุเมธ ยะด้วง',
-      roleTh: 'อาจารย์',
-      roleGloss: 'Lecturer',
+      name: 'Sumed Yadoung',
+      role: 'Lecturer',
     },
     {
-      nameTh: 'ดร. กวินวุธ สมสุนันท์',
-      roleTh: 'นักวิจัยเชิงรุกหลังปริญญาเอก ขั้นแนวหน้า/มุ่งเป้า',
-      roleGloss: 'Postdoctoral researcher (frontier track)',
+      name: 'Kawinwut Somsunun',
+      role: 'Postdoctoral researcher (frontier track)',
     },
     {
-      nameTh: 'ดร. พรรณิกา ต้องใจ',
-      roleTh: 'นักวิจัย',
-      roleGloss: 'Researcher',
+      name: 'Phannika Tongchai',
+      role: 'Researcher',
     },
     {
-      nameTh: 'ดร. จินตนา ฝีปากเพราะ',
-      roleTh: 'นักวิจัย',
-      roleGloss: 'Researcher',
+      name: 'Jintana Pheepakpraw',
+      role: 'Researcher',
     },
     {
-      nameTh: 'นางสาว พิชามญชุ์ ยาณะ',
-      roleTh: 'นักวิจัยเชิงรุกหลังปริญญาโท ขั้นแนวหน้า/มุ่งเป้า',
-      roleGloss: 'Post-master researcher (frontier track)',
+      name: 'Pichamon Yana',
+      role: 'Post-master researcher (frontier track)',
     },
     {
-      nameTh: 'นางกุลรัญญา สุตัน',
-      roleTh: 'นักวิทยาศาสตร์',
-      roleGloss: 'Scientist',
+      name: 'Kunrunya Sutan',
+      role: 'Scientist',
     },
   ],
 };
