@@ -1,6 +1,6 @@
 ---
 title: "Making and storing watermelon rice crackers"
-summary: "The project aims to develop and share methods for making and storing rice crackers made with watermelon juice with the Ban Rong Som Poi community enterprise."
+summary: "Research on developing and sharing production and storage methods for rice crackers made with watermelon juice with a community enterprise."
 category: Community enterprise
 projectRole: Principal investigator
 projectYears: "2023–2024"
@@ -11,4 +11,8 @@ placeholder: false
 featured: false
 ---
 
-Prepared from the CMU Research MIS project record; checked 25 December 2026. Ban Rong Som Poi is a phonetic rendering; the official English spelling has not been verified.
+**Research role:** Principal investigator
+
+**Project period:** 2023–2024
+
+This brief portfolio entry describes the research focus and role, not unpublished results or claims about the effectiveness of a method or intervention.

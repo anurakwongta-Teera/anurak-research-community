@@ -11,4 +11,8 @@ placeholder: false
 featured: false
 ---
 
-Prepared from the CMU Research MIS project record; checked 25 December 2026. The exact English name of the source’s “microelectrometric” technique remains to be confirmed.
+**Research role:** Principal investigator
+
+**Project period:** 2023–2024
+
+This brief portfolio entry describes the research focus and role, not unpublished results or claims about the effectiveness of a method or intervention.

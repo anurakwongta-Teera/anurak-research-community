@@ -1,6 +1,6 @@
 ---
 title: "Detecting benzo[a]pyrene residues"
-summary: "The project aims to develop an antibody-based test for benzo(a)pyrene residues using microplates coated with polydopamine particles."
+summary: "Research on improving antibody-based detection of benzo(a)pyrene residues."
 category: Laboratory & Innovation
 projectRole: Co-investigator
 projectYears: "2026"
@@ -11,4 +11,8 @@ placeholder: false
 featured: false
 ---
 
-Prepared from the CMU Research MIS project record; checked 25 December 2026. This entry describes the project aim, not a reported result.
+**Research role:** Co-investigator
+
+**Project period:** 2026
+
+This brief portfolio entry describes the research focus and role, not unpublished results or claims about the effectiveness of a method or intervention.

@@ -1,5 +1,5 @@
 ---
-title: "Research Centre for Environmental Health, Occupational Health and Non-Communicable Diseases, 2024"
+title: "Environmental and occupational health research programme (2024)"
 summary: "The centre’s 2024 programme focuses on environmental health, health at work and chronic non-communicable diseases."
 category: Environmental and occupational health
 projectRole: Co-investigator
@@ -10,4 +10,8 @@ placeholder: false
 featured: false
 ---
 
-Prepared from the CMU Research MIS project record; checked 25 December 2026. This is an annual centre programme entry.
+**Research role:** Co-investigator
+
+**Project period:** 2024–2025
+
+This brief portfolio entry describes the research focus and role, not unpublished results or claims about the effectiveness of a method or intervention.

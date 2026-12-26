@@ -11,4 +11,8 @@ placeholder: false
 featured: false
 ---
 
-Prepared from the CMU Research MIS project record; checked 25 December 2026. The public summary stays at the level of detail available in the project title.
+**Research role:** Principal investigator
+
+**Project period:** 2024–2025
+
+This brief portfolio entry describes the research focus and role, not unpublished results or claims about the effectiveness of a method or intervention.
