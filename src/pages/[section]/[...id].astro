@@ -41,6 +41,7 @@ const photoName = entry.data.placeholder ? undefined : articlePhotos?.[entry.id]
       <Photo
         name={photoName}
         class={section === 'research' ? 'project-article-photo' : 'news-article-photo'}
+        showCaption={section === 'news'}
       />
     )}
     {entry.data.placeholder && (

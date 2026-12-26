@@ -73,3 +73,66 @@ export const profile = {
     'Associate Member of the Institutional Review Board, Research Institute for Health Sciences, Chiang Mai University.',
   ],
 };
+
+// Unit roles follow the RIHES directory. English name spellings follow published research records.
+type ResearchUnitPerson = {
+  name: string;
+  role: string;
+  owner?: boolean;
+};
+export const researchUnit: {
+  name: string;
+  parent: string;
+  source: string;
+  checked: string;
+  personnel: ResearchUnitPerson[];
+} = {
+  name: 'Environmental and Occupational Health Sciences Research Unit',
+  parent:
+    'Health Sciences Research Center (HSRC), Research Institute for Health Sciences, Chiang Mai University',
+  source: 'https://www.rihes.cmu.ac.th/hsrc/eohs',
+  checked: '26 December 2026',
+  personnel: [
+    {
+      name: 'Anurak Wongta',
+      role: 'Lecturer',
+      owner: true,
+    },
+    {
+      name: 'Tippawan Prapamontol',
+      role: 'Senior Researcher',
+    },
+    {
+      name: 'Surat Hongsibsong',
+      role: 'Lecturer',
+    },
+    {
+      name: 'Sawaeng Kawichai',
+      role: 'Specialised Researcher',
+    },
+    {
+      name: 'Sumed Yadoung',
+      role: 'Lecturer',
+    },
+    {
+      name: 'Kawinwut Somsunun',
+      role: 'Postdoctoral researcher (frontier track)',
+    },
+    {
+      name: 'Phannika Tongchai',
+      role: 'Researcher',
+    },
+    {
+      name: 'Jintana Pheepakpraw',
+      role: 'Researcher',
+    },
+    {
+      name: 'Pichamon Yana',
+      role: 'Post-master researcher (frontier track)',
+    },
+    {
+      name: 'Kunrunya Sutan',
+      role: 'Scientist',
+    },
+  ],
+};

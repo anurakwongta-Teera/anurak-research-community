@@ -136,8 +136,112 @@
 }
 .profile-team {
   background: #f3f7f9;
+  border-radius: 12px;
+  padding: 30px;
+}
+.profile-main .team-summary {
+  margin: 0 0 20px;
+  font-size: 14px;
+}
+.unit-card {
+  background: #fff;
+  border: 1px solid #d9e4ea;
   border-radius: 10px;
-  padding: 28px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.unit-card h3 {
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 0 0 4px;
+}
+.profile-main .unit-parent {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.unit-roster {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  border-top: 1px solid #e4ebef;
+}
+.unit-roster li {
+  padding: 14px 0;
+  border-bottom: 1px solid #e4ebef;
+}
+.unit-roster .unit-owner {
+  background: #eef7f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-top: 0;
+  border-bottom-color: transparent;
+}
+.unit-person-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #1e3440;
+}
+.unit-owner-tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #d9eddf;
+  color: #165b46;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.profile-main .unit-person-role {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #40534e;
+}
+.profile-main .unit-notes {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #556873;
+  margin: 16px 0 12px;
+}
+.profile-main .unit-source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.unit-source-link {
+  color: #165b46;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.profile-main .team-pending {
+  margin-bottom: 20px;
+}
+.team-pending h3 {
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 0 0 8px;
+}
+.team-pending ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #4c5f6a;
+  font-size: 13px;
+  line-height: 1.7;
 }
 .publication-intro {
   max-width: 900px;
@@ -297,5 +401,11 @@
   }
   .profile-team {
     padding: 22px;
+  }
+  .unit-card {
+    padding: 18px;
+  }
+  .unit-roster {
+    grid-template-columns: 1fr;
   }
 }

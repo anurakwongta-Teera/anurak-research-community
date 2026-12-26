@@ -180,6 +180,28 @@ h3 {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.photo.photo-with-caption {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.photo-with-caption figcaption {
+  position: static;
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px;
+  background: #eff5f1;
+  color: #40534e;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.photo-with-caption .photo-credit {
+  color: #165b46;
+  font-weight: 600;
+}
+.photo-with-caption .photo-caption {
+  color: #4c5d58;
+}
 .photo-hero {
   position: relative;
   isolation: isolate;
