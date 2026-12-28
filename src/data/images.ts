@@ -11,6 +11,18 @@ export type Photo = {
   caption?: string;
 };
 export const photos: Record<string, Photo> = {
+  'outstanding-researcher-2026': {
+    src: 'images/approved/outstanding-researcher-2026.jpg',
+    alt: 'Anurak Wongta receiving outstanding researcher recognition at the RIHES awards ceremony.',
+    credit: 'Photo: RIHES, Chiang Mai University · Supplied by Anurak Wongta',
+    provider: '',
+    width: 2048,
+    height: 1248,
+    source: '',
+    position: '50% 50%',
+    temporary: false,
+    caption: 'Outstanding Researcher recognition, 2026.',
+  },
   fieldwork: {
     src: 'images/approved/fieldwork-211844.jpg',
     alt: 'Anurak Wongta and a colleague discussing the mountain landscape during fieldwork.',
@@ -87,6 +99,7 @@ export const projectPhotos: Record<string, string> = {
   'community-research': 'community-discussion',
 };
 export const newsPhotos: Record<string, string> = {
+  'outstanding-researcher-2026': 'outstanding-researcher-2026',
   'chiang-mai-haze-airway-cell-study': 'laboratory-illustration',
   'research-notes': 'fieldwork',
   'community-activities': 'community',

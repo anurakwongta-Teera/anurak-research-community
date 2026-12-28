@@ -5,6 +5,7 @@ import PublicationList from '../components/PublicationList.astro';
 import '../styles/profile.css';
 import Card from '../components/Card.astro';
 import { pages, listings } from '../data/pages';
+import { newsPhotos } from '../data/images';
 import { entries, sectionPaths } from '../lib/content';
 import { site, url } from '../lib/site';
 export function getStaticPaths() {
@@ -164,7 +165,12 @@ const listingGroups =
               </div>
               <div class="two-grid">
                 {group.entries.map(({ entry, projectRole }) => (
-                  <Card entry={entry} section={key} projectRole={projectRole} />
+                  <Card
+                    entry={entry}
+                    section={key}
+                    projectRole={projectRole}
+                    photo={key === 'news' && entry.data.category === 'Awards & Honors' ? newsPhotos[entry.id] : undefined}
+                  />
                 ))}
               </div>
             </section>
