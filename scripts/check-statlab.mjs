@@ -22,4 +22,9 @@ assert(Math.abs(vm.runInContext('S.bp(100,65)',ctx)-0.0035176417229701587)<1e-10
 assert.equal(vm.runInContext('S.size(.05,.2,.5)',ctx),63);
 assert(Math.abs(vm.runInContext('exactMcNemar(35,2)',ctx)-1.0244548320770264e-8)<1e-10);
 assert(Math.abs(vm.runInContext('adjustP([.02,.003,.07])[1].holm',ctx)-.009)<1e-12);
+// Regression guard: a normal upper-tail probability must not be computed by subtracting a near-one CDF.
+assert(vm.runInContext("outputs.effect(start.effect).includes('3.50e-19')",ctx),'Default Effect & CI p-value must remain 3.50e-19');
+assert(Math.abs(vm.runInContext('2*S.cdf(-Math.abs(-.555/.062))',ctx)/3.5032555477264523e-19-1)<1e-6);
+assert(vm.runInContext("choose({...start.selector,goal:'predict',outcome:'binary'})[0]==='Logistic regression (binary prediction)'",ctx));
+assert(vm.runInContext("choose({...start.selector,goal:'predict',outcome:'categorical'})[0]==='Multinomial regression (nominal prediction)'",ctx));
 console.log('StatLab: 8 modules, 29 tool defaults, synthetic cohort, numerical checks passed.');
