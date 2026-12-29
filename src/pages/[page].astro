@@ -28,13 +28,38 @@ const relatedProjects =
           data.projectAreas.includes(key),
       )
     : [];
+const communityActivityGroups = [
+  {
+    title: 'Health and environment',
+    id: 'health-environment',
+    newsIds: [
+      'cmu-model-2-fieldwork-2025',
+      'pm25-ncd-fieldwork-2024',
+      'chemical-food-safety-school-2022',
+      'pesticide-exposure-screening-chiang-rai-2022',
+    ],
+  },
+  {
+    title: 'Networks and local action',
+    id: 'local-action',
+    newsIds: [
+      'ban-hua-rin-clean-air-classroom-2024',
+      'community-health-outreach-san-pa-tong-2022',
+    ],
+  },
+  {
+    title: 'Community enterprise',
+    id: 'community-enterprise',
+    newsIds: [
+      'community-enterprise-business-model-2023',
+      'food-safety-planning-mae-taeng-2022',
+    ],
+  },
+];
 const communityActivities =
   key === 'community'
     ? (await entries('news')).filter(
-        ({ data }) =>
-          data.reviewStatus === 'approved' &&
-          !data.placeholder &&
-          data.category === 'Community engagement',
+        ({ data }) => data.reviewStatus === 'approved' && !data.placeholder,
       )
     : [];
 const relatedProjectsTitle =
@@ -99,7 +124,7 @@ const listingGroups =
     {key === 'publications' && items.length > 0 && (
       <PublicationList items={items} />
     )}
-    {page && key !== 'about' && (
+    {page && key !== 'about' && key !== 'community' && (
       <div class="three-grid info-blocks">
         {page.blocks.map(([heading, body]) => (
           <article>
@@ -109,18 +134,28 @@ const listingGroups =
         ))}
       </div>
     )}
-    {communityActivities.length > 0 && (
-      <section class="community-activities" id="local-action" aria-labelledby="local-action-title">
-        <div class="section-heading">
-          <h2 id="local-action-title">Networks and local action: activities</h2>
-        </div>
-        <p>Selected activities with schools, community partners and local health teams. Each links to the original news entry and its sources.</p>
-        <div class="two-grid">
-          {communityActivities.map((entry) => (
-            <Card entry={entry} section={sectionPaths.news} />
-          ))}
-        </div>
-      </section>
+    {key === 'community' && page && (
+      <div class="community-activity-groups">
+        {communityActivityGroups.map((group) => {
+          const description = page.blocks.find(([heading]) => heading === group.title)?.[1];
+          const activities = communityActivities.filter(({ id }) => group.newsIds.includes(id));
+          return (
+            <section class="community-activity-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+              <div class="section-heading">
+                <h2 id={`${group.id}-title`}>{group.title}</h2>
+              </div>
+              {description && <p>{description}</p>}
+              {activities.length > 0 && (
+                <div class="two-grid">
+                  {activities.map((entry) => (
+                    <Card entry={entry} section={sectionPaths.news} />
+                  ))}
+                </div>
+              )}
+            </section>
+          );
+        })}
+      </div>
     )}
     {relatedProjects.length > 0 && (
       <section
@@ -253,8 +288,8 @@ const listingGroups =
 
 <style>
   .listing-group + .listing-group,
-  .info-blocks + .community-activities,
-  .community-activities + .related-projects,
+  .community-activity-group + .community-activity-group,
+  .community-activity-groups + .related-projects,
   .info-blocks + .related-projects,
   .related-projects + .stages {
     margin-top: 48px;
