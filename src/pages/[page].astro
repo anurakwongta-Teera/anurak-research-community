@@ -28,6 +28,15 @@ const relatedProjects =
           data.projectAreas.includes(key),
       )
     : [];
+const communityActivities =
+  key === 'community'
+    ? (await entries('news')).filter(
+        ({ data }) =>
+          data.reviewStatus === 'approved' &&
+          !data.placeholder &&
+          data.category === 'Community engagement',
+      )
+    : [];
 const relatedProjectsTitle =
   key === 'laboratory'
     ? 'Laboratory methods & technology projects'
@@ -99,6 +108,19 @@ const listingGroups =
           </article>
         ))}
       </div>
+    )}
+    {communityActivities.length > 0 && (
+      <section class="community-activities" id="local-action" aria-labelledby="local-action-title">
+        <div class="section-heading">
+          <h2 id="local-action-title">Networks and local action: activities</h2>
+        </div>
+        <p>Selected activities with schools, community partners and local health teams. Each links to the original news entry and its sources.</p>
+        <div class="two-grid">
+          {communityActivities.map((entry) => (
+            <Card entry={entry} section={sectionPaths.news} />
+          ))}
+        </div>
+      </section>
     )}
     {relatedProjects.length > 0 && (
       <section
@@ -231,6 +253,8 @@ const listingGroups =
 
 <style>
   .listing-group + .listing-group,
+  .info-blocks + .community-activities,
+  .community-activities + .related-projects,
   .info-blocks + .related-projects,
   .related-projects + .stages {
     margin-top: 48px;
