@@ -1,0 +1,56 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../lib/site';
+const modules = [
+  ['Start with the question', 'Research questions and a defensible decision pathway'],
+  ['Understand data', 'Data dictionary, variable types and measurement scales'],
+  ['Explore data', 'Data quality, histograms, box plots, Q–Q plots and summaries'],
+  ['Study design', 'Independent groups, paired observations and repeated measures'],
+  ['Statistical decision', 'Test selection, assumptions, multiple comparisons and association'],
+  ['Interpretation', 'Effect estimates, confidence intervals, p-values, power and sample size'],
+  ['Integrated case', 'GLYCO-150 synthetic health sciences teaching cohort'],
+  ['Transfer & recap', 'Research planning worksheet and seven-step recap'],
+];
+---
+<Layout title="Teaching & Learning" description="Explore interactive statistics learning resources for students, researchers and educators." active="learning/">
+  <section class="page-header shell">
+    <p class="eyebrow">LEARN BY DOING</p>
+    <p class="page-label">Teaching & Learning</p>
+    <h1>Think before you test.</h1>
+    <p class="lede">Interactive teaching resources for meaningful statistical decisions in health sciences and beyond. Explore a topic directly or follow a structured learning path.</p>
+  </section>
+  <section class="shell section page-content">
+    <article class="lab-feature">
+      <div>
+        <span class="eyebrow">STATISTICAL LEARNING LAB · VERSION 2.0</span>
+        <h2>StatLab 2.0</h2>
+        <p>Explore eight learning modules and 29 interactive tools. Work through research questions, visualise data, select statistical methods and interpret the evidence using general examples and a synthetic GLYCO-150 cohort.</p>
+        <p>เรียนรู้ตามลำดับหรือเลือกเฉพาะเครื่องมือที่สนใจได้ทันที รองรับมือถือและโหมดสอน ภาษาไทยพร้อมศัพท์วิชาการภาษาอังกฤษ</p>
+        <div class="lab-actions">
+          <a class="button" href={url('statlab/')}>Open StatLab →</a>
+          <a class="text-link" href={url('statlab/#tools')}>Browse all tools ↗</a>
+        </div>
+      </div>
+      <div class="lab-visual" aria-hidden="true"><svg viewBox="0 0 320 190" role="img" aria-label="Illustrative interactive statistics graphic"><path d="M28 156H294M28 32V156" stroke="#a4c2c0" stroke-width="2" fill="none"/><path d="M29 155C70 155 82 45 148 45S214 155 290 155" fill="none" stroke="#d9eee8" stroke-width="5"/><path d="M29 155C70 155 82 45 148 45S214 155 290 155" fill="none" stroke="#93c9ae" stroke-width="2"/><g fill="#aee2c8" opacity=".9"><circle cx="63" cy="126" r="6"/><circle cx="93" cy="118" r="6"/><circle cx="123" cy="96" r="6"/><circle cx="165" cy="85" r="6"/><circle cx="202" cy="59" r="6"/><circle cx="242" cy="48" r="6"/></g><path d="M50 139L259 38" stroke="#ffce7b" stroke-width="3" stroke-dasharray="6 5"/><text x="30" y="24" fill="#e0f1ec" font-size="13">Data → evidence → decision</text></svg></div>
+    </article>
+    <div class="section-heading"><h2>Eight learning modules</h2></div>
+    <div class="module-grid">
+      {modules.map(([title, description], i) => <a class="module-link" href={url(`statlab/#m${i + 1}`)}><span class="eyebrow">MODULE {String(i + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{description}</p><span>Explore →</span></a>)}
+    </div>
+    <div class="notice"><strong>Educational use only</strong><p>GLYCO-150 is simulated teaching data, not real patient data. StatLab is not clinical decision support or a substitute for study-specific statistical analysis. No learner account is required; inputs stay within the browser.</p></div>
+  </section>
+</Layout>
+<style>
+  .lab-feature {display:grid;grid-template-columns: minmax(0,1.6fr) minmax(0,1fr);gap:24px;border-radius:18px;padding:clamp(22px,4vw,38px);background:#eaf3ed;border:1px solid #d0e5d9;margin-bottom:44px;align-items:center}
+  .lab-feature h2 {font-size:clamp(28px,4vw,42px);margin-block:10px}
+  .lab-actions {display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:18px}
+  .lab-visual {background:linear-gradient(135deg,#163a49,#1b6556);border-radius:14px;padding:18px}
+  .lab-visual svg {display:block;width:100%;height:auto}
+  .module-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+  .module-link {display:block;padding:18px;border:1px solid #dbe3de;border-radius:12px;background:white;text-decoration:none;color:inherit}
+  .module-link:hover {border-color:#46806d;background:#f6faf7}
+  .module-link h3 {margin:8px 0;font-size:18px}
+  .module-link p {color:#53635c;font-size:14px}
+  .module-link > span:last-child {color:#216b55;font-weight:650}
+  @media(max-width:700px){.lab-feature,.module-grid{grid-template-columns:1fr}.lab-visual{max-width:360px}}
+</style>

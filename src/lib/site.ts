@@ -14,5 +14,6 @@ export const nav = [
   ['community/', 'Community'],
   ['publications/', 'Publications'],
   ['news/', 'News'],
+  ['learning/', 'Learning'],
   ['contact/', 'Contact'],
 ];

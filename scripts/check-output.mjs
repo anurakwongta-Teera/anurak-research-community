@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import './check-statlab.mjs';
 const base = '/anurak-research-community/';
 const routes = [
   '',
@@ -10,6 +11,8 @@ const routes = [
   'community/',
   'publications/',
   'news/',
+  'learning/',
+  'statlab/',
   'contact/',
 ];
 for (const route of routes)
@@ -30,7 +33,9 @@ assert.equal(
   'google-site-verification: google48644f5f0489ffe7.html',
   'Google Search Console verification token must match',
 );
-const files = walk('dist').filter((f) => f.endsWith('.html') && f !== verificationFile);
+// StatLab is a Thai-first standalone application with dynamic headings; check-statlab.mjs verifies it separately.
+const statlabFile = join('dist', 'statlab', 'index.html');
+const files = walk('dist').filter((f) => f.endsWith('.html') && f !== verificationFile && f !== statlabFile);
 for (const file of files) {
   const html = readFileSync(file, 'utf8');
   assert.equal(
