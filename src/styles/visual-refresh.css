@@ -967,3 +967,16 @@ h3 {
   letter-spacing: normal;
 }
 .reference-footer .footer-brand span { text-transform:none; letter-spacing:normal; margin-top:0; }
+
+/* Language navigation: visible at desktop and phone sizes, no JS required. */
+.language-switch { display:flex; align-items:center; gap:5px; font-size:12px; white-space:nowrap; flex:none; }
+.language-switch a { text-decoration:none; color:var(--muted); padding:8px 3px; }
+.language-switch a[aria-current="page"] { color:var(--blue); font-weight:800; text-decoration:underline; text-underline-offset:4px; }
+html[lang="th"] body,html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3 {font-family: "Noto Sans Thai", Tahoma, Arial, sans-serif;letter-spacing:normal; overflow-wrap:anywhere;}
+html[lang="th"] .eyebrow,html[lang="th"] .brand-descriptor {letter-spacing:0;}
+html[lang="th"] .hero-content h1 span {line-height:1.45;}
+html[lang="th"] .desktop-nav {gap:12px;}
+html[lang="th"] .desktop-nav a{font-size:12px;}
+@media (min-width:1101px) and (max-width:1450px) { .header-inner{gap:10px} .desktop-nav{gap:12px} .header-cta{display:none} }
+@media (max-width:1100px) { .desktop-nav,.header-cta{display:none} .mobile-nav{display:block;margin-left:auto} .mobile-nav summary{cursor:pointer} .mobile-nav nav{position:absolute;top:75px;right:18px;z-index:20;background:white;box-shadow:0 8px 28px #1233;padding:15px;min-width:210px;display:grid;gap:8px} }
+@media(max-width:640px){.language-switch{gap:1px;font-size:11px}.language-switch a{padding:8px 2px}.header-inner{gap:8px}.brand-leaf{width:25px}.brand-descriptor{display:none}.brand strong{font-size:15px} .brand small{font-size:7px} }

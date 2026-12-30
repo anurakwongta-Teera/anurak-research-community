@@ -1,0 +1,297 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AboutProfile from '../../components/AboutProfileTh.astro';
+import PublicationList from '../../components/PublicationListTh.astro';
+import '../../styles/profile.css';
+import Card from '../../components/Card.astro';
+import { pages, listings, thUrl as url } from '../../data/th-pages';
+import { thEntry } from '../../data/th-content';
+import { newsPhotos } from '../../data/images';
+import { entries, sectionPaths } from '../../lib/content';
+import { site } from '../../lib/site';
+export function getStaticPaths() {
+  return [...Object.keys(pages), ...Object.keys(listings)].map((page) => ({
+    params: { page },
+  }));
+}
+const key = Astro.params.page!;
+const listing = listings[key as keyof typeof listings];
+const page = pages[key as keyof typeof pages];
+const info = listing || page;
+const items = listing ? (await entries(listing.collection)).map(thEntry) : [];
+const relatedProjects =
+  key === 'laboratory' || key === 'community'
+    ? (await entries('projects')).filter(
+        ({ data }) =>
+          !data.placeholder &&
+          'projectAreas' in data &&
+          Array.isArray(data.projectAreas) &&
+          data.projectAreas.includes(key),
+      ).map(thEntry)
+    : [];
+const communityActivityGroups = [
+  {
+    title: 'สุขภาพและสิ่งแวดล้อม',
+    id: 'health-environment',
+    newsIds: [
+      'cmu-model-2-fieldwork-2025',
+      'pm25-ncd-fieldwork-2024',
+      'community-telehealth-retraining-2024',
+      'chemical-food-safety-school-2022',
+      'pesticide-exposure-screening-chiang-rai-2022',
+    ],
+  },
+  {
+    title: 'เครือข่ายและการดำเนินงานในพื้นที่',
+    id: 'local-action',
+    newsIds: [
+      'ban-hua-rin-clean-air-classroom-2024',
+      'community-health-outreach-san-pa-tong-2022',
+      'food-safety-outreach-omkoi-2022',
+      'food-safety-partnerships-omkoi-2022',
+    ],
+  },
+  {
+    title: 'วิสาหกิจชุมชน',
+    id: 'community-enterprise',
+    newsIds: [
+      'community-enterprise-business-model-2023',
+      'food-safety-planning-mae-taeng-2022',
+      'thai-pbs-crab-processing-2022',
+    ],
+  },
+];
+const communityActivities =
+  key === 'community'
+    ? (await entries('news')).filter(
+        ({ data }) => data.reviewStatus === 'approved' && !data.placeholder,
+      ).map(thEntry)
+    : [];
+const relatedProjectsTitle =
+  key === 'laboratory'
+    ? 'โครงการวิธีห้องปฏิบัติการและเทคโนโลยี'
+    : 'โครงการชุมชน';
+const researchRoles = [
+  'หัวหน้าโครงการ',
+  'รองหัวหน้าโครงการ',
+  'ผู้ร่วมวิจัย',
+];
+const roleLabels = new Map(
+  researchRoles.map((role) => [role.toLowerCase(), role]),
+);
+roleLabels.set('deputy principal investigator', 'รองหัวหน้าโครงการ');
+const centreProgrammeIds = new Set([
+  'environmental-occupational-health-research-centre-2025',
+  'research-centre-environmental-occupational-health-ncd-2024',
+  'research-centre-environmental-occupational-health-ncd-2023',
+]);
+
+const listingItems = items.map((entry) => {
+  const role = 'projectRole' in entry.data ? entry.data.projectRole : undefined;
+  const projectRole = typeof role === 'string' ? role.trim() : undefined;
+  const roleLabel = projectRole
+    ? roleLabels.get(projectRole.toLowerCase())
+    : undefined;
+  return {
+    entry,
+    projectRole: roleLabel ?? projectRole,
+    researchGroup: centreProgrammeIds.has(entry.id)
+      ? 'แผนงานศูนย์วิจัย'
+      : (roleLabel ?? 'การศึกษาที่คัดสรร'),
+  };
+});
+const listingGroups =
+  key === 'research'
+    ? ['การศึกษาที่คัดสรร', ...researchRoles, 'แผนงานศูนย์วิจัย'].map(
+        (title) => ({
+          title,
+          entries: listingItems.filter((item) => item.researchGroup === title),
+        }),
+      )
+    : [
+        {
+          title:
+            key === 'laboratory' ? 'บันทึกนวัตกรรม' : 'รายการทั้งหมด',
+          entries: listingItems,
+        },
+      ];
+---
+
+<Layout title={info.title} description={info.description} active={`${key}/`}>
+  <section class="page-header shell">
+    <p class="eyebrow">{info.eyebrow}</p>
+    <p class="page-label">{info.title}</p>
+    <h1>{info.intro}</h1>
+    <p class="lede">{info.description}</p>
+  </section>
+  <section class="shell section page-content">
+    {key === 'about' && <AboutProfile />}
+    {key === 'publications' && items.length > 0 && (
+      <PublicationList items={items} />
+    )}
+    {page && key !== 'about' && key !== 'community' && (
+      <div class="three-grid info-blocks">
+        {page.blocks.map(([heading, body]) => (
+          <article>
+            <h2>{heading}</h2>
+            <p>{body}</p>
+          </article>
+        ))}
+      </div>
+    )}
+    {key === 'community' && page && (
+      <div class="community-activity-groups">
+        {communityActivityGroups.map((group) => {
+          const description = page.blocks.find(([heading]) => heading === group.title)?.[1];
+          const activities = communityActivities.filter(({ id }) => group.newsIds.includes(id));
+          return (
+            <section class="community-activity-group" id={group.id} aria-labelledby={`${group.id}-title`}>
+              <div class="section-heading">
+                <h2 id={`${group.id}-title`}>{group.title}</h2>
+              </div>
+              {description && <p>{description}</p>}
+              {activities.length > 0 && (
+                <div class="two-grid">
+                  {activities.map((entry) => (
+                    <Card entry={entry} section={sectionPaths.news} />
+                  ))}
+                </div>
+              )}
+            </section>
+          );
+        })}
+      </div>
+    )}
+    {relatedProjects.length > 0 && (
+      <section
+        class="related-projects"
+        aria-labelledby="related-projects-title"
+      >
+        <div class="section-heading">
+          <h2 id="related-projects-title">{relatedProjectsTitle}</h2>
+        </div>
+        <div class="two-grid">
+          {relatedProjects.map((entry) => (
+            <Card entry={entry} section={sectionPaths.projects} />
+          ))}
+        </div>
+      </section>
+    )}
+    {key === 'laboratory' && (
+      <>
+        <div class="three-grid stages">
+          {[
+            [
+              'แนวคิด',
+              'แนวคิดหรือข้อเสนอเบื้องต้น ยังไม่กล่าวอ้างประสิทธิภาพ',
+            ],
+            [
+              'กำลังพัฒนา',
+              'อยู่ระหว่างพัฒนาหรือทดสอบ ผลยังเป็นข้อมูลเบื้องต้น',
+            ],
+            [
+              'ผลที่ผ่านการตรวจสอบความใช้ได้',
+              'ระบุหลักฐานและขอบเขตการตรวจสอบพร้อมลิงก์',
+            ],
+          ].map(([title, text], i) => (
+            <div>
+              <span class="eyebrow">0{i + 1}</span>
+              <h2>{title}</h2>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+        <div class="notice">
+          <strong>การพัฒนาต้นแบบและตรวจสอบความใช้ได้</strong>
+          <p>
+            ต้องมีข้อมูลประสิทธิภาพ ข้อจำกัด และวัตถุประสงค์การใช้ก่อนระบุว่าผลผ่านการตรวจสอบความใช้ได้
+          </p>
+        </div>
+      </>
+    )}
+    {listing &&
+      (key !== 'publications' || items.length === 0) &&
+      (items.length ? (
+        listingGroups
+          .filter((group) => group.entries.length > 0)
+          .map((group) => (
+            <section class="listing-group" aria-label={group.title}>
+              <div class="section-heading">
+                <h2>{group.title}</h2>
+                <span>
+                  {group.entries.length}{' '}
+                  รายการ
+                </span>
+              </div>
+              <div class="two-grid">
+                {group.entries.map(({ entry, projectRole }) => (
+                  <Card
+                    entry={entry}
+                    section={key}
+                    projectRole={projectRole}
+                    photo={key === 'news' && entry.data.category === 'รางวัลและเกียรติประวัติ' ? newsPhotos[entry.id] : undefined}
+                  />
+                ))}
+              </div>
+            </section>
+          ))
+      ) : (
+        <div class="empty-state">
+          <span class="eyebrow">รอข้อมูลที่ตรวจสอบแล้ว</span>
+          <h2>
+            {key === 'publications'
+              ? 'กำลังจัดเตรียมรายการผลงานตีพิมพ์'
+              : 'จะเพิ่มรายการใหม่เมื่อผ่านการตรวจสอบ'}
+          </h2>
+          <p>
+            {key === 'publications'
+              ? 'ตรวจสอบข้อมูลบรรณานุกรม รายชื่อผู้เขียน วันที่ตีพิมพ์ และ DOI ก่อนแสดงรายการ'
+              : 'เพิ่มรายการหลังผู้วิจัยตรวจสอบและอนุมัติ'}
+          </p>
+          <a class="text-link" href={url('contact/')}>
+            ติดต่อและความร่วมมือ →
+          </a>
+        </div>
+      ))}
+    {key === 'contact' && (
+      <div class="contact-panel">
+        <p class="eyebrow">ข้อมูลติดต่อ</p>
+        <h2>
+          {site.email
+            ? 'ติดต่อผู้วิจัย'
+            : 'รอยืนยันช่องทางติดต่อ'}
+        </h2>
+        {site.email ? (
+          <>
+            <a class="button" href={`mailto:${site.email}`}>
+              อีเมล อนุรักษ์ วงตา ↗
+            </a>
+            <p>
+              <a href="https://www.rihes.cmu.ac.th/hsrc/eohs">
+                หน่วยวิจัยอนามัยสิ่งแวดล้อมและอาชีวอนามัย สถาบันวิจัยวิทยาศาสตร์สุขภาพ มช. ↗
+              </a>
+            </p>
+            <p>หน้าเว็บหน่วยวิจัย ไม่ใช่หน้าโปรไฟล์ส่วนบุคคล</p>
+          </>
+        ) : (
+          <p>
+            จะเพิ่มอีเมลทางการและประวัติหน่วยงานเมื่อได้รับการยืนยัน เว็บไซต์นี้ไม่มีแบบฟอร์มติดต่อ
+          </p>
+        )}
+        <p>
+          โปรดไม่ส่งข้อมูลผู้เข้าร่วมวิจัย ข้อมูลวิจัยส่วนบุคคล หรือเอกสารที่เป็นความลับในการติดต่อครั้งแรก
+        </p>
+      </div>
+    )}
+  </section>
+</Layout>
+
+<style>
+  .listing-group + .listing-group,
+  .community-activity-group + .community-activity-group,
+  .community-activity-groups + .related-projects,
+  .info-blocks + .related-projects,
+  .related-projects + .stages {
+    margin-top: 48px;
+  }
+</style>

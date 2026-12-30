@@ -15,7 +15,8 @@ const routes = [
   'statlab/',
   'contact/',
 ];
-for (const route of routes)
+const bilingualRoutes=routes.filter(r=>r!=='statlab/').map(r=>'th/'+r);
+for (const route of [...routes,...bilingualRoutes])
   assert(
     existsSync(join('dist', route, 'index.html')),
     `Missing route: ${route}`,
@@ -43,7 +44,12 @@ for (const file of files) {
     1,
     `${file}: exactly one h1`,
   );
-  assert(html.includes('lang="en"'), `${file}: language`);
+  assert(html.includes(file.startsWith('dist/th/')?'lang="th"':'lang="en"'), `${file}: language`);
+  if(!file.includes('404')) {
+    const paired = file.startsWith('dist/th/')?file.replace('dist/th/','dist/') : file.replace('dist/','dist/th/');
+    assert(existsSync(paired), `${file}: translation route missing ${paired}`);
+    assert(html.includes('hreflang="th"')&&html.includes('hreflang="en"'), `${file}: language alternates`);
+  }
   assert(
     !html.includes('Replace with a verified publication title'),
     'Draft content leaked',
@@ -81,5 +87,5 @@ assert(
   'Draft detail page leaked',
 );
 console.log(
-  `Passed: ${routes.length} required routes; ${files.length} pages checked for links, headings, language, and draft exclusion.`,
+  `Passed: ${routes.length+bilingualRoutes.length} required routes; ${files.length} pages checked for links, headings, language, and draft exclusion.`,
 );

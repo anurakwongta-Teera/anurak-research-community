@@ -1,0 +1,162 @@
+---
+import { profile, researchUnit } from '../data/th-pages';
+import { url as assetUrl } from '../lib/site';
+import { thUrl as url } from '../data/th-pages';
+import { thEntry } from '../data/th-content';
+import { entries } from '../lib/content';
+const awards = (await entries('news')).filter(
+  ({ data }) => data.category === 'Awards & Honors' && !data.placeholder,
+).map(thEntry);
+---
+
+<div class="profile-layout">
+  <aside class="profile-aside">
+    <img
+      class="profile-portrait"
+      src={assetUrl('images/approved/anurak-profile-draft.jpg')}
+      alt="อนุรักษ์ วงตา ในชุดครุยมหาวิทยาลัยเชียงใหม่"
+      width="1093"
+      height="1439"
+    />
+    <p class="eyebrow">ข้อมูลผู้วิจัย</p>
+    <h2>
+      {profile.name}
+      <span>{profile.credentials}</span>
+    </h2>
+    <p class="profile-role">{profile.role}</p>
+    <p>
+      {profile.institution}
+      <br />
+      {profile.location}
+    </p>
+    <a class="orcid-link" href={`https://orcid.org/${profile.orcid}`}>
+      ORCID <span>{profile.orcid} ↗</span>
+    </a>
+    <a class="button" href={url('publications/')}>
+      ดูผลงานตีพิมพ์ →
+    </a>
+    <p class="portrait-note">ภาพประวัติจากอนุรักษ์ วงตา</p>
+  </aside>
+  <div class="profile-main">
+    <section aria-labelledby="bio-heading">
+      <p class="eyebrow">เกี่ยวกับผู้วิจัย</p>
+      <h2 id="bio-heading">
+        เชื่อมวิทยาศาสตร์ห้องปฏิบัติการ
+        <br />
+        กับสุขภาพชุมชน
+      </h2>
+      {profile.biography.map((text) => (
+        <p>{text}</p>
+      ))}
+    </section>
+    <section aria-labelledby="interests-heading">
+      <h2 id="interests-heading">ความสนใจด้านการวิจัย</h2>
+      <div class="profile-interests">
+        {profile.interests.map(([title, text], i) => (
+          <article>
+            <span class="eyebrow">0{i + 1}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+    <div class="profile-history">
+      <section aria-labelledby="education-heading">
+        <h2 id="education-heading">การศึกษา</h2>
+        <ol class="profile-timeline">
+          {profile.education.map((item) => (
+            <li>
+              <span>{item.year}</span>
+              <h3>{item.degree}</h3>
+              <p>{item.institution}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section aria-labelledby="appointments-heading">
+        <h2 id="appointments-heading">เส้นทางวิชาการ</h2>
+        <ol class="profile-timeline">
+          {profile.appointments.map((item) => (
+            <li>
+              <span>{item.period}</span>
+              <h3>{item.title}</h3>
+              <p>{item.institution}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+    {awards.length > 0 && (
+      <section id="awards" aria-labelledby="awards-heading">
+        <p class="eyebrow">เกียรติประวัติ</p>
+        <h2 id="awards-heading">รางวัลและเกียรติประวัติ</h2>
+        <ol class="profile-timeline">
+          {awards.map(({ id, data }) => (
+            <li>
+              <h3><a href={url(`news/${id}/`)}>{data.title}</a></h3>
+              <p>{data.summary}</p>
+              <a class="text-link" href={url(`news/${id}/`)}>
+                อ่านเพิ่มเติม →
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+    <section aria-labelledby="service-heading">
+      <h2 id="service-heading">การบริการวิชาการและวิชาชีพ</h2>
+      <ul class="profile-service">
+        {profile.service.map((text) => (
+          <li>{text}</li>
+        ))}
+      </ul>
+    </section>
+    <section class="profile-team" aria-labelledby="team-heading">
+      <p class="eyebrow">ผู้คนและความร่วมมือ</p>
+      <h2 id="team-heading">หน่วยวิจัยและทีม</h2>
+      <p class="team-summary">
+        <strong>ยังไม่มีรายชื่อทีมโครงการเฉพาะสำหรับเว็บไซต์นี้ที่ได้รับการยืนยัน</strong>{' '}
+        รายชื่อด้านล่างมาจากหน้าเว็บทางการของหน่วยวิจัย ตรวจสอบเมื่อ {researchUnit.checked} แสดงเพื่อให้เห็นบริบทหน่วยงานเท่านั้น ไม่ได้หมายความว่าบุคคลเหล่านี้เป็นสมาชิกทีมโครงการของเว็บไซต์หรือรับรองเว็บไซต์นี้
+      </p>
+      <div class="unit-card">
+        <h3>{researchUnit.name}</h3>
+        <p class="unit-parent">{researchUnit.parent}</p>
+        <ul class="unit-roster">
+          {researchUnit.personnel.map((person) => (
+            <li class:list={[{ 'unit-owner': person.owner }]}>
+              <span class="unit-person-name">{person.name}</span>
+              {person.owner && <span class="unit-owner-tag">ประวัติด้านบน</span>}
+              <span class="unit-person-role">{person.role}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="unit-notes">
+          ชื่อภาษาอังกฤษตามผลงานที่ตีพิมพ์ บทบาทแปลจากรายชื่อทางการของ RIHES
+        </p>
+        <p class="unit-source">
+          <a
+            class="unit-source-link"
+            href={researchUnit.source}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            รายชื่อบุคลากรหน่วยวิจัยบนเว็บไซต์ RIHES ↗
+          </a>
+          <span>ตรวจสอบ {researchUnit.checked}</span>
+        </p>
+      </div>
+      <div class="team-pending">
+        <h3>ข้อมูลสำหรับเว็บไซต์ที่ยังไม่ยืนยัน</h3>
+        <ul>
+          <li>บทบาททีมโครงการและประวัติย่อของเพื่อนร่วมงาน</li>
+          <li>การอนุญาตและเครดิตภาพบุคคลหรือกิจกรรมเพิ่มเติม</li>
+          <li>รายชื่อผู้ร่วมวิจัยนอกหน่วยงานที่ควรปรากฏบนเว็บไซต์</li>
+        </ul>
+      </div>
+      <a class="text-link" href={url('contact/')}>
+        ติดต่อและความร่วมมือ →
+      </a>
+    </section>
+  </div>
+</div>

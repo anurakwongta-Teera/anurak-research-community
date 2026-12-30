@@ -14,7 +14,10 @@ const {
   showCaption = false,
 } = Astro.props;
 const photo = photos[name];
-const caption = showCaption ? photo.caption : undefined;
+const th=Astro.currentLocale==='th';
+const altTh:Record<string,string>={'outstanding-researcher-2026':'อนุรักษ์ วงตา รับรางวัลในพิธีของ RIHES','fieldwork':'อนุรักษ์ วงตา และเพื่อนร่วมงานระหว่างลงพื้นที่','laboratory':'ภาพสต็อกประกอบการทำงานในห้องปฏิบัติการ','community':'ภาพสต็อกชุมชนในอินโดนีเซีย ไม่ใช่กิจกรรมของทีมวิจัย','laboratory-work':'ภาพประกอบการทำงานในห้องปฏิบัติการ','laboratory-illustration':'ภาพประกอบห้องปฏิบัติการ ไม่ใช่การทดลองเซลล์ทางเดินหายใจ','community-discussion':'ภาพประกอบการพูดคุยในชุมชน'};
+const captionTh:Record<string,string>={'outstanding-researcher-2026':'การยกย่องนักวิจัยดีเด่น ประจำปี 2569','laboratory-illustration':'ภาพประกอบจากคลังภาพผู้วิจัย ไม่ใช่ภาพการทดลองเซลล์ทางเดินหายใจในบทความนี้'};
+const caption = showCaption ? (th?(captionTh[name]||photo.caption):photo.caption) : undefined;
 ---
 
 <figure
@@ -22,7 +25,7 @@ const caption = showCaption ? photo.caption : undefined;
 >
   <img
     src={url(photo.src)}
-    alt={photo.alt}
+    alt={th?(altTh[name]||photo.alt):photo.alt}
     width={photo.width}
     height={photo.height}
     loading={eager ? 'eager' : 'lazy'}
@@ -32,7 +35,7 @@ const caption = showCaption ? photo.caption : undefined;
   />
   <figcaption>
     <span class="photo-credit">
-      {photo.temporary && <span>Temporary stock photo · </span>}
+      {photo.temporary && <span>{th?"ภาพสต็อกชั่วคราว ·":"Temporary stock photo ·"} </span>}
       {photo.source ? (
         <a href={photo.source}>
           {photo.credit}

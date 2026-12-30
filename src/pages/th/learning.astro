@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { url } from '../../lib/site';
+const modules = [
+  ['เริ่มจากคำถามวิจัย', 'คำถามวิจัยและเส้นทางการเลือกสถิติอย่างมีเหตุผล'],
+  ['ทำความเข้าใจข้อมูล', 'พจนานุกรมข้อมูล ชนิดตัวแปร และมาตรวัด'],
+  ['สำรวจข้อมูล', 'คุณภาพข้อมูล ฮิสโตแกรม บ็อกซ์พล็อต Q–Q plot และสถิติเชิงพรรณนา'],
+  ['รูปแบบการวิจัย', 'กลุ่มอิสระ ข้อมูลจับคู่ และการวัดซ้ำ'],
+  ['การเลือกใช้สถิติ', 'การเลือกวิธี ข้อตกลงเบื้องต้น การเปรียบเทียบหลายคู่ และความสัมพันธ์'],
+  ['การแปลผล', 'ขนาดผล ช่วงความเชื่อมั่น ค่า p อำนาจการทดสอบ และขนาดตัวอย่าง'],
+  ['กรณีศึกษาบูรณาการ', 'ชุดข้อมูลจำลอง GLYCO-150 เพื่อการเรียนการสอนวิทยาศาสตร์สุขภาพ'],
+  ['ประยุกต์ใช้และทบทวน', 'แบบวางแผนการวิจัยและสรุป 7 ขั้นตอน'],
+];
+---
+<Layout title="การสอนและการเรียนรู้" description="แหล่งเรียนรู้สถิติแบบโต้ตอบสำหรับนักศึกษา นักวิจัย และผู้สอน" active="learning/">
+  <section class="page-header shell">
+    <p class="eyebrow">เรียนรู้ผ่านการลงมือทำ</p>
+    <p class="page-label">การสอนและการเรียนรู้</p>
+    <h1>คิดก่อนเลือกใช้สถิติ</h1>
+    <p class="lede">สื่อการเรียนรู้แบบโต้ตอบเพื่อการตัดสินใจทางสถิติอย่างมีเหตุผลในงานวิทยาศาสตร์สุขภาพและสาขาอื่น เลือกหัวข้อที่สนใจได้ทันทีหรือเรียนตามลำดับ</p>
+  </section>
+  <section class="shell section page-content">
+    <article class="lab-feature">
+      <div>
+        <span class="eyebrow">STATISTICAL LEARNING LAB · VERSION 2.0</span>
+        <h2>StatLab 2.0</h2>
+        <p>สำรวจ 8 โมดูลและ 29 เครื่องมือแบบโต้ตอบ ฝึกตั้งคำถามวิจัย ทำความเข้าใจและแสดงข้อมูล เลือกวิธีสถิติและแปลผล ผ่านตัวอย่างทั่วไปและข้อมูลจำลอง GLYCO-150</p>
+        <p>เรียนรู้ตามลำดับหรือเลือกเฉพาะเครื่องมือที่สนใจได้ทันที รองรับมือถือและโหมดสอน ภาษาไทยพร้อมศัพท์วิชาการภาษาอังกฤษ</p>
+        <div class="lab-actions">
+          <a class="button" href={url('statlab/')}>เปิด StatLab →</a>
+          <a class="text-link" href={url('statlab/#tools')}>ดูเครื่องมือทั้งหมด ↗</a>
+        </div>
+      </div>
+      <div class="lab-visual" aria-hidden="true"><svg viewBox="0 0 320 190" role="img" aria-label="Illustrative interactive statistics graphic"><path d="M28 156H294M28 32V156" stroke="#a4c2c0" stroke-width="2" fill="none"/><path d="M29 155C70 155 82 45 148 45S214 155 290 155" fill="none" stroke="#d9eee8" stroke-width="5"/><path d="M29 155C70 155 82 45 148 45S214 155 290 155" fill="none" stroke="#93c9ae" stroke-width="2"/><g fill="#aee2c8" opacity=".9"><circle cx="63" cy="126" r="6"/><circle cx="93" cy="118" r="6"/><circle cx="123" cy="96" r="6"/><circle cx="165" cy="85" r="6"/><circle cx="202" cy="59" r="6"/><circle cx="242" cy="48" r="6"/></g><path d="M50 139L259 38" stroke="#ffce7b" stroke-width="3" stroke-dasharray="6 5"/><text x="30" y="24" fill="#e0f1ec" font-size="13">Data → evidence → decision</text></svg></div>
+    </article>
+    <div class="section-heading"><h2>8 โมดูลการเรียนรู้</h2></div>
+    <div class="module-grid">
+      {modules.map(([title, description], i) => <a class="module-link" href={url(`statlab/#m${i + 1}`)}><span class="eyebrow">โมดูล {String(i + 1).padStart(2, '0')}</span><h3>{title}</h3><p>{description}</p><span>เรียนรู้ →</span></a>)}
+    </div>
+    <div class="notice"><strong>เพื่อการเรียนรู้เท่านั้น</strong><p>GLYCO-150 เป็นข้อมูลจำลองสำหรับการสอน ไม่ใช่ข้อมูลผู้ป่วยจริง StatLab ไม่ใช่เครื่องมือช่วยตัดสินใจทางคลินิกหรือทดแทนการวิเคราะห์เฉพาะงานวิจัย ไม่ต้องสร้างบัญชี และข้อมูลที่ป้อนอยู่ในเบราว์เซอร์</p></div>
+  </section>
+</Layout>
+<style>
+  .lab-feature {display:grid;grid-template-columns: minmax(0,1.6fr) minmax(0,1fr);gap:24px;border-radius:18px;padding:clamp(22px,4vw,38px);background:#eaf3ed;border:1px solid #d0e5d9;margin-bottom:44px;align-items:center}
+  .lab-feature h2 {font-size:clamp(28px,4vw,42px);margin-block:10px}
+  .lab-actions {display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:18px}
+  .lab-visual {background:linear-gradient(135deg,#163a49,#1b6556);border-radius:14px;padding:18px}
+  .lab-visual svg {display:block;width:100%;height:auto}
+  .module-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+  .module-link {display:block;padding:18px;border:1px solid #dbe3de;border-radius:12px;background:white;text-decoration:none;color:inherit}
+  .module-link:hover {border-color:#46806d;background:#f6faf7}
+  .module-link h3 {margin:8px 0;font-size:18px}
+  .module-link p {color:#53635c;font-size:14px}
+  .module-link > span:last-child {color:#216b55;font-weight:650}
+  @media(max-width:700px){.lab-feature,.module-grid{grid-template-columns:1fr}.lab-visual{max-width:360px}}
+</style>
