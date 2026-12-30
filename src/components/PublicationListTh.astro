@@ -1,0 +1,69 @@
+---
+import { thUrl as url } from '../data/th-pages';
+const { items } = Astro.props;
+const years = [
+  ...new Set<number>(items.map((entry: any) => entry.data.publicationYear)),
+].sort((a, b) => b - a);
+const latest = items.slice(0, 3);
+---
+
+<div class="publication-intro">
+  <p>
+    ข้อมูลบรรณานุกรมตรวจสอบเทียบกับ{' '}
+    <a href="https://orcid.org/0000-0003-0308-8477">ORCID</a> และข้อมูล DOI จากผู้จัดพิมพ์ ตรวจสอบล่าสุด 8 ธันวาคม 2026 เป็นรายการคัดสรร ไม่ได้อ้างว่าครบประวัติการตีพิมพ์ทั้งหมด
+  </p>
+  <nav aria-label="ปีที่ตีพิมพ์">
+    {years.map((year) => (
+      <a href={`#year-${year}`}>{year}</a>
+    ))}
+  </nav>
+</div>
+<section class="publication-latest" aria-labelledby="latest-publications">
+  <h2 id="latest-publications">ผลงานตีพิมพ์ล่าสุด</h2>
+  <ol>
+    {latest.map((entry: any) => (
+      <li>
+        <p class="eyebrow">
+          {entry.data.journal} · {entry.data.publicationYear}
+        </p>
+        <h3>
+          <a href={url(`publications/${entry.id}/`)} lang="en">{entry.data.title}</a>
+        </h3>
+        <p class="publication-authors">
+          {entry.data.authors.slice(0, 3).join('; ')}
+          {entry.data.authors.length > 3 ? '; et al.' : ''}
+        </p>
+      </li>
+    ))}
+  </ol>
+</section>
+{years.map((year) => (
+  <section class="publication-year" aria-labelledby={`year-${year}`}>
+    <h2 id={`year-${year}`}>{year}</h2>
+    <ol class="publication-list">
+      {items
+        .filter((e: any) => e.data.publicationYear === year)
+        .map((entry: any) => (
+          <li>
+            <p class="eyebrow">{entry.data.journal}</p>
+            <h3>
+              <a href={url(`publications/${entry.id}/`)} lang="en">{entry.data.title}</a>
+            </h3>
+            <p class="publication-authors">{entry.data.authors.join('; ')}</p>
+            <p class="publication-citation">
+              {entry.data.bibliographicDetails}
+            </p>
+            {entry.data.publicationNote && (
+              <p class="publication-note">{entry.id==='10-1016-j-snb-2026-140214'?'ฉบับวารสารลงวันที่ 15 ตุลาคม 2026 ข้อมูลผู้จัดพิมพ์เปิดให้ตรวจสอบเมื่อวันที่ 14 ตุลาคม 2026':entry.data.publicationNote}</p>
+            )}
+            <div class="publication-links">
+              <a href={`https://doi.org/${entry.data.doi}`}>อ่านบทความต้นฉบับ ↗</a>
+              <a href={url(`publications/${entry.id}/`)}>
+                รายการอ้างอิงและแหล่งข้อมูล →
+              </a>
+            </div>
+          </li>
+        ))}
+    </ol>
+  </section>
+))}

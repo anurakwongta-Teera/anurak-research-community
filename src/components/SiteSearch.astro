@@ -1,7 +1,11 @@
 ---
 import { entries, sectionPaths } from '../lib/content';
 import { nav, url } from '../lib/site';
-const pages = nav.map(([path, title]) => ({ title, href: url(path) }));
+import { thNav, thUrl } from '../data/th-pages';
+import { thEntry } from '../data/th-content';
+const th=Astro.currentLocale==='th';
+const localUrl=th?thUrl:url;
+const pages = (th?thNav:nav).map(([path,title])=>({title,href:localUrl(path),keywords:title}));
 for (const collection of [
   'projects',
   'innovation',
@@ -10,15 +14,16 @@ for (const collection of [
 ] as const) {
   for (const entry of await entries(collection))
     pages.push({
-      title: entry.data.title,
-      href: url(`${sectionPaths[collection]}/${entry.id}/`),
+      title: th?thEntry(entry).data.title:entry.data.title,
+      keywords: entry.data.title+" "+entry.data.summary+(th?" "+thEntry(entry).data.summary:""),
+      href: localUrl(`${sectionPaths[collection]}/${entry.id}/`),
     });
 }
 ---
 
 <button
   class="search-toggle"
-  aria-label="Search website"
+  aria-label={th?"ค้นหาเว็บไซต์":"Search website"}
   aria-haspopup="dialog"
 >
   <svg
@@ -34,22 +39,22 @@ for (const collection of [
 </button>
 <dialog class="site-search" aria-labelledby="search-title">
   <div class="search-heading">
-    <h2 id="search-title">Search this website</h2>
-    <button class="search-close" aria-label="Close search">
+    <h2 id="search-title">{th?"ค้นหาในเว็บไซต์":"Search this website"}</h2>
+    <button class="search-close" aria-label={th?"ปิดการค้นหา":"Close search"}>
       ×
     </button>
   </div>
-  <label for="site-query">Page, research topic, or news</label>
+  <label for="site-query">{th?"หน้า หัวข้องานวิจัย หรือข่าว":"Page, research topic, or news"}</label>
   <input
     id="site-query"
     type="search"
-    placeholder="Try laboratory or community"
+    placeholder={th?"เช่น ชุมชน หรือ PM2.5":"Try laboratory or community"}
     autocomplete="off"
   />
   <p class="search-count" role="status"></p>
   <ul>
     {pages.map((page) => (
-      <li data-search-title={page.title.toLowerCase()}>
+      <li data-search-title={(page.title+" "+page.keywords).toLowerCase()}>
         <a href={page.href}>{page.title}</a>
       </li>
     ))}
@@ -62,14 +67,15 @@ for (const collection of [
   const status = dialog.querySelector<HTMLElement>('.search-count')!;
   function filter() {
     const query = input.value.trim().toLowerCase();
+    const thai=document.documentElement.lang==='th';
     let count = 0;
     for (const item of items) {
       item.hidden = !item.dataset.searchTitle!.includes(query);
       if (!item.hidden) count++;
     }
     status.textContent = count
-      ? `${count} results`
-      : 'No results. Try another topic.';
+      ? `${count} ${thai?'รายการ':'results'}`
+      : (thai?'ไม่พบผลลัพธ์ ลองคำค้นอื่น':'No results. Try another topic.');
   }
   document.querySelector('.search-toggle')!.addEventListener('click', () => {
     dialog.showModal();

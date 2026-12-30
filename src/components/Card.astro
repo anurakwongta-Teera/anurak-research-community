@@ -1,6 +1,10 @@
 ---
 import { url } from '../lib/site';
 import Photo from './Photo.astro';
+import { thUrl } from '../data/th-pages';
+import { localDate } from '../data/th-content';
+const th=Astro.currentLocale==='th';
+const localUrl=th?thUrl:url;
 const {
   entry,
   section,
@@ -17,12 +21,12 @@ const {
       <span aria-hidden="true">↗</span>
     </div>
     <h3>
-      <a href={url(`${section}/${entry.id}/`)}>{entry.data.title}</a>
+      <a href={localUrl(`${section}/${entry.id}/`)}>{entry.data.title}</a>
     </h3>
     <p>{entry.data.summary}</p>
     <div class="card-meta">
       {entry.data.placeholder && (
-        <span class="badge">Illustrative placeholder</span>
+        <span class="badge">{th?"ตัวอย่างประกอบ":"Illustrative placeholder"}</span>
       )}
       {projectRole && <span class="badge">{projectRole}</span>}
       {entry.data.projectYears && (
@@ -31,7 +35,7 @@ const {
       {entry.data.stage && <span class="badge stage">{entry.data.stage}</span>}
       {entry.data.date && (
         <time datetime={entry.data.date.toISOString()}>
-          {entry.data.date.toLocaleDateString('en-GB', {
+          {th?localDate(entry.data.date):entry.data.date.toLocaleDateString('en-GB', {
             day: 'numeric',
             month: 'short',
             year: 'numeric',

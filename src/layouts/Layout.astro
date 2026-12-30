@@ -3,22 +3,30 @@ import '../styles/global.css';
 import SiteSearch from '../components/SiteSearch.astro';
 import '../styles/visual-refresh.css';
 import { nav, site, url } from '../lib/site';
+import { thNav, thUrl } from '../data/th-pages';
+const th=Astro.currentLocale==='th';
+const localizedUrl=th?thUrl:url;
+const menu=th?thNav:nav;
+const relative=Astro.url.pathname.slice(url().length).replace(/^th\//,'');
+const alternatePath=relative==='404.html'||relative==='404/'?'':relative;
+const enHref=url(alternatePath), thHref=thUrl(alternatePath);
 const {
-  title = site.title,
-  description = 'Environmental and occupational health, community-based research, and practical laboratory innovation.',
+  title = th?'อนุรักษ์ วงตา | วิจัยและชุมชน':site.title,
+  description = th?'งานวิจัยอนามัยสิ่งแวดล้อม อาชีวอนามัย สุขภาพชุมชน และนวัตกรรมห้องปฏิบัติการ':'Environmental and occupational health, community-based research, and practical laboratory innovation.',
   active = '',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={th?"th":"en"}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title === site.title ? title : `${title} | Anurak Wongta`}</title>
+    <title>{title === site.title || title==='อนุรักษ์ วงตา | วิจัยและชุมชน' ? title : `${title} | Anurak Wongta`}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternatePath===relative && <><link rel="alternate" hreflang="en" href={new URL(enHref,Astro.site)} /><link rel="alternate" hreflang="th" href={new URL(thHref,Astro.site)} /><link rel="alternate" hreflang="x-default" href={new URL(enHref,Astro.site)} /></>}
     <meta name="theme-color" content="#214e43" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -33,11 +41,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       </aside>
     )}
     <a class="skip" href="#main">
-      Skip to content
+      {th?"ข้ามไปยังเนื้อหา":"Skip to content"}
     </a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="brand" href={url()} aria-label="Anurak Wongta home">
+        <a class="brand" href={localizedUrl()} aria-label={th?"หน้าแรก อนุรักษ์ วงตา":"Anurak Wongta home"}>
           <svg
             class="brand-leaf"
             viewBox="0 0 42 54"
@@ -53,19 +61,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             />
           </svg>
           <span>
-            <strong>Anurak Wongta</strong>
-            <small>RESEARCH & COMMUNITY</small>
-            <span class="brand-descriptor">People · Environment · Health</span>
+            <strong>{th?"อนุรักษ์ วงตา":"Anurak Wongta"}</strong>
+            <small>{th?"วิจัยและชุมชน":"RESEARCH & COMMUNITY"}</small>
+            <span class="brand-descriptor">{th?"คน · สิ่งแวดล้อม · สุขภาพ":"People · Environment · Health"}</span>
           </span>
         </a>
         <details class="mobile-nav">
           <summary>
-            Menu <span>＋</span>
+            {th?"เมนู":"Menu"} <span>＋</span>
           </summary>
-          <nav aria-label="Mobile navigation">
-            {nav.map(([path, label]) => (
+          <nav aria-label={th?"เมนูบนมือถือ":"Mobile navigation"}>
+            {menu.map(([path, label]) => (
               <a
-                href={url(path)}
+                href={localizedUrl(path)}
                 aria-current={active === path ? 'page' : undefined}
               >
                 {label}
@@ -73,10 +81,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             ))}
           </nav>
         </details>
-        <nav class="desktop-nav" aria-label="Main navigation">
-          {nav.map(([path, label]) => (
+        <nav class="desktop-nav" aria-label={th?"เมนูหลัก":"Main navigation"}>
+          {menu.map(([path, label]) => (
             <a
-              href={url(path)}
+              href={localizedUrl(path)}
               aria-current={active === path ? 'page' : undefined}
             >
               {label}
@@ -84,8 +92,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           ))}
         </nav>
         <SiteSearch />
-        <a class="button header-cta" href={url('contact/')}>
-          Let’s Collaborate →
+        <nav class="language-switch" aria-label="Language / ภาษา"><a href={enHref} lang="en" hreflang="en" aria-current={!th?"page":undefined}>EN</a><span aria-hidden="true">|</span><a href={thHref} lang="th" hreflang="th" aria-current={th?"page":undefined}>ไทย</a></nav>
+        <a class="button header-cta" href={localizedUrl('contact/')}>
+          {th?"ร่วมงานกับเรา →":"Let’s Collaborate →"}
         </a>
       </div>
     </header>
@@ -105,7 +114,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         />
       </svg>
       <div class="shell compact-footer">
-        <a class="brand footer-brand" href={url()}>
+        <a class="brand footer-brand" href={localizedUrl()}>
           <svg
             class="brand-leaf"
             viewBox="0 0 42 54"
@@ -120,21 +129,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             />
           </svg>
           <span>
-            <strong>Anurak Wongta</strong>
-            <span>Research & Community</span>
+            <strong>{th?"อนุรักษ์ วงตา":"Anurak Wongta"}</strong>
+            <span>{th?"วิจัยและชุมชน":"Research & Community"}</span>
           </span>
         </a>
         <div class="footer-mission">
-          <p>Practical science. Healthier people. Stronger communities.</p>
-          <small>Practical science. Real-world impact.</small>
+          <p>{th?"วิทยาศาสตร์ที่ใช้ได้จริง เพื่อคนสุขภาพดีและชุมชนที่เข้มแข็ง":"Practical science. Healthier people. Stronger communities."}</p>
+          <small>{th?"วิทยาศาสตร์ที่นำไปสู่ผลลัพธ์จริง":"Practical science. Real-world impact."}</small>
         </div>
         <div class="footer-contact">
-          <nav aria-label="Profile and contact">
-            <a href={url('about/')}>Professional profile ↗</a>
-            <a href={url('contact/')}>Contact ✉</a>
+          <nav aria-label={th?"ข้อมูลผู้วิจัยและติดต่อ":"Profile and contact"}>
+            <a href={localizedUrl('about/')}>{th?"ประวัติผู้วิจัย ↗":"Professional profile ↗"}</a>
+            <a href={localizedUrl('contact/')}>{th?"ติดต่อ ✉":"Contact ✉"}</a>
           </nav>
           <small>
-            © {new Date().getUTCFullYear()} Anurak Wongta. All rights reserved.
+            © {new Date().getUTCFullYear()} {th?"อนุรักษ์ วงตา สงวนลิขสิทธิ์":"Anurak Wongta. All rights reserved."}
           </small>
         </div>
       </div>

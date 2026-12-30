@@ -51,3 +51,7 @@ Astro declares `en` (unprefixed) and `th`; collections have a validated locale f
 Use `npm run build:preview` followed by `npm run preview` to include unapproved non-placeholder entries in a clearly labeled local preview. Production `npm run build` excludes these records. Never deploy preview output. After researcher approval, set only the reviewed records to `reviewStatus: approved` and build normally.
 
 Publication frontmatter additionally uses `publicationYear`, `authors` (ordered list), `journal`, `doi` (bare DOI), `bibliographicDetails`, and optional `publicationNote`. Keep verified source links in the body. Use a year when an exact date is not verified; do not fabricate January 1 dates. Entries group by year, newest first.
+
+### Thai localization workflow (draft)
+Thai pages under `src/pages/th/` share the original English approved collection IDs and assets.
+`src/data/th-content.ts` stores translated project/news titles, summaries and article text; `src/data/th-pages.ts` stores translated navigation and static text. Keep the approved English source record, DOI, exact source URL, roles, dates, photo permission and limitations intact. Publication titles, author names and citation records stay in the original language. Future untranslated items display their original English body with a clear Thai notice. StatLab remains a single Thai-first tool at its existing URL. Update both versions and run the normal build/tests when adding news or projects; review Thai translations before merging to main.
